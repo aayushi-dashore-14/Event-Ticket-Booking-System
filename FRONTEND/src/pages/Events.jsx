@@ -5,7 +5,7 @@ import EventCard from "../components/EventCard";
 import { eventAPI } from "../services/api";
 import { useAuth } from "../context/AuthContext";
 
-// Available event categories for filtering
+// Available event categories
 const categories = [
   "All",
   "Music",
@@ -20,6 +20,13 @@ const Events = () => {
   const [events, setEvents] = useState([]);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
+
+  // Date and price filter states
+  const [dateFrom, setDateFrom] = useState("");
+  const [dateTo, setDateTo] = useState("");
+  const [minPrice, setMinPrice] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
+
   const [loading, setLoading] = useState(true);
   const [bookingId, setBookingId] = useState(null);
   const [ticketCounts, setTicketCounts] = useState({});
@@ -29,7 +36,7 @@ const Events = () => {
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
 
-  // Fetch all events from the backend
+  // Fetch all events from backend
   const loadEvents = async () => {
     setLoading(true);
     setError("");
@@ -44,12 +51,11 @@ const Events = () => {
     }
   };
 
-  // Load events when the dashboard first opens
   useEffect(() => {
     loadEvents();
   }, []);
 
-  // Filter upcoming events using search text and category
+  // Filter upcoming events
   const filteredEvents = useMemo(() => {
     const now = new Date();
 
@@ -60,6 +66,8 @@ const Events = () => {
         return false;
       }
 
+      const searchTerm = search.trim().toLowerCase();
+
       const matchesSearch = [
         event.name,
         event.venue,
@@ -68,18 +76,63 @@ const Events = () => {
       ]
         .filter(Boolean)
         .some((value) =>
-          value.toLowerCase().includes(search.trim().toLowerCase())
+          value.toLowerCase().includes(searchTerm)
         );
 
       const matchesCategory =
         category === "All" ||
         event.category?.toLowerCase() === category.toLowerCase();
 
-      return matchesSearch && matchesCategory;
-    });
-  }, [events, search, category]);
+      const matchesDateFrom =
+        !dateFrom ||
+        eventDate >= new Date(`${dateFrom}T00:00:00`);
 
-  // Validate ticket quantity and create a booking
+      const matchesDateTo =
+        !dateTo ||
+        eventDate < new Date(
+          new Date(`${dateTo}T00:00:00`).getTime() +
+          24 * 60 * 60 * 1000
+        );
+
+      const price = Number(event.price);
+
+      const matchesMinPrice =
+        minPrice === "" || price >= Number(minPrice);
+
+      const matchesMaxPrice =
+        maxPrice === "" || price <= Number(maxPrice);
+
+      return (
+        matchesSearch &&
+        matchesCategory &&
+        matchesDateFrom &&
+        matchesDateTo &&
+        matchesMinPrice &&
+        matchesMaxPrice
+      );
+    });
+  }, [
+    events,
+    search,
+    category,
+    dateFrom,
+    dateTo,
+    minPrice,
+    maxPrice,
+  ]);
+
+  // Clear all filters
+  const clearFilters = () => {
+    setSearch("");
+    setCategory("All");
+    setDateFrom("");
+    setDateTo("");
+    setMinPrice("");
+    setMaxPrice("");
+    setError("");
+  };
+
+  // Validate ticket quantity and create booking
   const handleBook = async (eventId) => {
     if (!isAuthenticated) {
       navigate("/login");
@@ -102,7 +155,6 @@ const Events = () => {
 
       setMessage("Your tickets have been booked successfully!");
 
-      // Refresh event availability after successful booking
       await loadEvents();
 
       setTicketCounts((previous) => ({
@@ -172,6 +224,7 @@ const Events = () => {
 
       {/* Event listing section */}
       <section className="mx-auto max-w-7xl px-6 py-14 lg:px-8">
+
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <span className="text-sm font-bold uppercase tracking-widest text-violet-600">
@@ -192,9 +245,11 @@ const Events = () => {
           </div>
         </div>
 
-        {/* Search events by name, venue or category */}
-        <div className="mb-7 rounded-2xl border border-slate-100 bg-white p-3 shadow-sm">
-          <div className="flex items-center gap-3 px-3">
+        {/* Search and filters */}
+        <div className="mb-7 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
+
+          {/* Search input */}
+          <div className="flex items-center gap-3 border-b border-slate-100 px-2 pb-4">
             <span className="text-xl">🔍</span>
 
             <input
@@ -202,18 +257,80 @@ const Events = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by event name, venue or category..."
-              className="w-full bg-transparent py-3 text-sm text-slate-700 outline-none placeholder:text-slate-400"
+              className="w-full bg-transparent py-2 text-sm text-slate-700 outline-none placeholder:text-slate-400"
             />
+          </div>
 
-            {search && (
-              <button
-                type="button"
-                onClick={() => setSearch("")}
-                className="text-sm font-bold text-violet-600"
-              >
-                Clear
-              </button>
-            )}
+          {/* Date and price filters */}
+          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+            <div>
+              <label className="mb-2 block text-sm font-semibold text-slate-600">
+                From Date
+              </label>
+              <input
+                type="date"
+                value={dateFrom}
+                max={dateTo || undefined}
+                onChange={(e) => setDateFrom(e.target.value)}
+                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm outline-none focus:border-violet-500"
+              />
+            </div>
+
+            <div>
+              <label className="mb-2 block text-sm font-semibold text-slate-600">
+                To Date
+              </label>
+              <input
+                type="date"
+                value={dateTo}
+                min={dateFrom || undefined}
+                onChange={(e) => setDateTo(e.target.value)}
+                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm outline-none focus:border-violet-500"
+              />
+            </div>
+
+            <div>
+              <label className="mb-2 block text-sm font-semibold text-slate-600">
+                Minimum Price
+              </label>
+              <input
+                type="number"
+                min="0"
+                value={minPrice}
+                onChange={(e) => setMinPrice(e.target.value)}
+                placeholder="Min price"
+                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm outline-none focus:border-violet-500"
+              />
+            </div>
+
+            <div>
+              <label className="mb-2 block text-sm font-semibold text-slate-600">
+                Maximum Price
+              </label>
+              <input
+                type="number"
+                min="0"
+                value={maxPrice}
+                onChange={(e) => setMaxPrice(e.target.value)}
+                placeholder="Max price"
+                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm outline-none focus:border-violet-500"
+              />
+            </div>
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs text-slate-400">
+              Filter events by date and ticket price.
+            </p>
+
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="rounded-full border border-violet-200 px-5 py-2 text-sm font-bold text-violet-600 transition hover:bg-violet-50"
+            >
+              Clear Filters
+            </button>
           </div>
         </div>
 
@@ -235,7 +352,7 @@ const Events = () => {
           ))}
         </div>
 
-        {/* Display booking success and error messages */}
+        {/* Success message */}
         {message && (
           <div
             role="status"
@@ -245,6 +362,7 @@ const Events = () => {
           </div>
         )}
 
+        {/* Error message */}
         {error && (
           <div
             role="alert"
@@ -254,7 +372,7 @@ const Events = () => {
           </div>
         )}
 
-        {/* Render event cards or loading and empty states */}
+        {/* Event cards */}
         {loading ? (
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3].map((item) => (
@@ -268,7 +386,8 @@ const Events = () => {
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {filteredEvents.map((event) => (
               <div key={event.id}>
-                {/* Allow users to select the number of tickets */}
+
+                {/* Ticket quantity selection */}
                 <div className="mb-3 flex items-center justify-end gap-2">
                   <label
                     htmlFor={`tickets-${event.id}`}
@@ -314,7 +433,6 @@ const Events = () => {
             ))}
           </div>
         ) : (
-          // Show a helpful message when no events match the filters
           <div className="rounded-3xl border border-dashed border-violet-200 bg-white px-6 py-16 text-center">
             <div className="text-5xl">🎟️</div>
 
@@ -323,15 +441,12 @@ const Events = () => {
             </h3>
 
             <p className="mt-2 text-sm text-slate-500">
-              Try another search or select a different category.
+              Try another search or select different filters.
             </p>
 
             <button
               type="button"
-              onClick={() => {
-                setSearch("");
-                setCategory("All");
-              }}
+              onClick={clearFilters}
               className="mt-6 rounded-full bg-violet-600 px-6 py-3 text-sm font-bold text-white hover:bg-violet-700"
             >
               Show All Events

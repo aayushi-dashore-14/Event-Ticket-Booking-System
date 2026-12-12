@@ -1,6 +1,6 @@
 
 # Import required modules
-from datetime import datetime, timezone
+from datetime import datetime, date, time, timedelta, timezone
 
 from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
@@ -50,16 +50,33 @@ def get_events(db: Session) -> list[Event]:
     return db.query(Event).order_by(Event.date_time.asc()).all()
 
 
-# Search events by name, category, venue, or event code
+# Search events using text, category, date range, and price range
 def search_events(
     db: Session,
     query: str | None = None,
-    category: str | None = None
+    category: str | None = None,
+    date_from: date | None = None,
+    date_to: date | None = None,
+    min_price: float | None = None,
+    max_price: float | None = None
 ) -> list[Event]:
+
+    if date_from and date_to and date_from > date_to:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Start date cannot be after end date."
+        )
+
+    if min_price is not None and max_price is not None:
+        if min_price > max_price:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Minimum price cannot be greater than maximum price."
+            )
 
     events_query = db.query(Event)
 
-    if query:
+    if query and query.strip():
         search_term = f"%{query.strip()}%"
 
         events_query = events_query.filter(
@@ -68,9 +85,34 @@ def search_events(
             | Event.event_code.ilike(search_term)
         )
 
-    if category:
+    if category and category.strip():
         events_query = events_query.filter(
             Event.category.ilike(category.strip())
+        )
+
+    if date_from:
+        start_datetime = datetime.combine(date_from, time.min)
+        events_query = events_query.filter(
+            Event.date_time >= start_datetime
+        )
+
+    if date_to:
+        end_datetime = datetime.combine(
+            date_to + timedelta(days=1),
+            time.min
+        )
+        events_query = events_query.filter(
+            Event.date_time < end_datetime
+        )
+
+    if min_price is not None:
+        events_query = events_query.filter(
+            Event.price >= min_price
+        )
+
+    if max_price is not None:
+        events_query = events_query.filter(
+            Event.price <= max_price
         )
 
     return events_query.order_by(Event.date_time.asc()).all()

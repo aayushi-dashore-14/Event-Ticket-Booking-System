@@ -1,6 +1,8 @@
 
 # Import required FastAPI modules
-from fastapi import APIRouter, Depends, status
+from datetime import date
+
+from fastapi import APIRouter, Depends, status, Query
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -44,14 +46,26 @@ def create_new_event(
     return create_event(db, event_data)
 
 
-# Search events by name, venue, event code, or category
+# Search events using text, category, date range, and price range
 @router.get("/search", response_model=list[EventResponse])
 def search_event_list(
     query: str | None = None,
     category: str | None = None,
+    date_from: date | None = None,
+    date_to: date | None = None,
+    min_price: float | None = Query(default=None, ge=0),
+    max_price: float | None = Query(default=None, ge=0),
     db: Session = Depends(get_db)
 ):
-    return search_events(db, query, category)
+    return search_events(
+        db,
+        query,
+        category,
+        date_from,
+        date_to,
+        min_price,
+        max_price
+    )
 
 
 # Retrieve all events
