@@ -1,0 +1,1438 @@
+I carefully read all **4 pages** of the Incubyte Assessment PDF. The project is an **Event Ticket Booking System**, and it requires both frontend and backend development, database integration, authentication, testing, and Git version control.
+
+Below is the complete list of required technologies and tools, separated by category.
+
+# **1. Required technologies and tools**
+
+## **A. Frontend technologies**
+
+[Cursuri IT pentru Copii | Cursuri de Calculator pentru Copii în Chișinau / Moldova](https://images.openai.com/static-rsc-4/slinM0j3Gvv9-04ty9yFvT8iumEVgQOa_MLHV1ufV40MSDfDz1XNe8JaHvPEdrRjItxKUS1cm6Cn8HQP98OQeVEy4QMSbfKcgLHdfaCktR27oG2-CYa6TpT3uxvqTOSmJ6mLKYTos-OLGQDocwHu1QAfh3Ggzhs9aqjimjYzIEE?purpose=inline)
+
+**HTML5**
+
+Structure of web pages and application forms.
+
+Required
+
+[CSS Icon Logo Vector Files Download | Logowik](https://images.openai.com/static-rsc-4/XaKLTX7Jm1UU7xEw0SZ6mraakPlJ4UAip3tKEngZ0Z6wP3avDFLmhgRaRMpL86cZgQiyQpuZyQU_0UMFYbo83ZEH-CwRJqZ9tfIJ_IRkDRrJGuyNulFOI0vDZccdgXf9ri37_Z-E5J6se06Xn5kTdNNjawZSJceIrHR7syibQ5g?purpose=inline)
+
+**CSS3**
+
+Styling, layouts and responsive design.
+
+Required
+
+[Logo Tailwind CSS – Logos PNG](https://images.openai.com/static-rsc-4/ZZf-QszePmlq4-QIaarmmR53zQTRsn5GAlIXZ1RWR4HLS8Gnhykc50fjV7IuHlxj9b_0W8-ylfEaLrYAXMyM8U9go_7nC7x25kt8BCh7Gz3u-E-FaB4AYtgqA8Rm-pjvGTob1JyARF9WjMaxYTMXgfcKhUzZqLwPq4zvd_rAP3E?purpose=inline)
+
+**Tailwind CSS**
+
+Utility-based styling and UI design.
+
+Required
+
+[File:React-icon.svg - Wikimedia Commons](https://images.openai.com/static-rsc-4/tjuq8CSZsQxTIdZtFonmGxDMC9ab1kuxbAMTay7xUOjRnFzy6g3DFGnUmpXhbemPkyGR0_vElHKNIctox1iYcGqay3smAf4wC32agNSKIrsOtt8AiamAsaeUtHPTJ31PQ8fxzKCF2EoPNk1sxzHFAlF7n9f5TlmeZ-h4QMBDzyY?purpose=inline)
+
+**React.js**
+
+Building the single-page application (SPA).
+
+Required
+
+## **B. Backend technologies**
+
+The PDF gives you three choices. You only need to select one backend stack.
+
+**Option 1: Node.js / TypeScript**
+
+- Node.js
+- TypeScript
+- Express.js or NestJS
+
+**Option 2: Python**
+
+- Python
+- Django or FastAPI
+
+**Option 3: Ruby**
+
+- Ruby
+- Ruby on Rails
+
+One option required
+
+## **C. Database**
+
+You must use a persistent database. In-memory databases are not allowed.
+
+The PDF mentions these options:
+
+- PostgreSQL
+- MongoDB
+- SQLite
+
+You need to choose one.
+
+## **D. Authentication and API**
+
+You will also need:
+
+- REST API
+- JWT (JSON Web Token) authentication
+- User registration and login
+- Role-based access (Admin and normal user)
+- API request and response handling
+
+## **E. Testing tools**
+
+Testing is an important part of this assessment because it specifically requires Test-Driven Development (TDD).
+
+- Unit Testing
+- Integration Testing
+- Test-Driven Development (TDD)
+- Red-Green-Refactor approach
+- Test coverage and test reports
+
+The PDF does not mandate a particular testing framework.
+
+## **F. Git and development tools**
+
+| Tool     | Purpose                               |
+| -------- | ------------------------------------- |
+| Git      | Version control                       |
+| GitHub   | Repository hosting                    |
+| VS Code  | Code editor (recommended)             |
+| Postman  | API testing (recommended)             |
+| npm      | Package management if using Node.js   |
+| AI tools | AI-assisted development and debugging |
+
+## **G. AI tools**
+
+The assessment explicitly encourages AI assistance.
+
+Examples mentioned in the PDF:
+
+- ChatGPT
+- GitHub Copilot
+- Google Gemini
+
+Important: You must document AI usage in README.md under **My AI Usage**, and add an AI co-author trailer to commits where AI was used.
+
+## **H. Deployment tools (optional)**
+
+The PDF mentions these deployment platforms:
+
+- Vercel
+- Netlify
+- Heroku
+- AWS
+
+Deployment is optional, but can earn additional brownie points.
+
+# **2. Recommended technology stack**
+
+Since you are preparing for a Java Developer / Backend Developer career, I would suggest the following stack as a practical alternative, but note that **Java is not one of the backend options explicitly listed in this assessment**.
+
+If you want to follow the assessment exactly, choose one of its three backend options.
+
+## **Assessment-compliant stack**
+
+Follows PDF requirements
+
+| Layer           | Technology                        |
+| --------------- | --------------------------------- |
+| Frontend        | React.js                          |
+| Markup          | HTML5                             |
+| Styling         | CSS3 + Tailwind CSS               |
+| Backend         | Node.js + TypeScript + Express.js |
+| Database        | PostgreSQL                        |
+| Authentication  | JWT                               |
+| API             | REST API                          |
+| Testing         | Jest + Supertest                  |
+| API testing     | Postman                           |
+| Version control | Git + GitHub                      |
+| Code editor     | VS Code                           |
+| AI assistance   | ChatGPT                           |
+
+# **3. Additional project features you must implement**
+
+Apart from technologies, the assessment requires these functionalities:
+
+1. User registration and login.
+2. Admin and normal-user roles.
+3. Display all upcoming events.
+4. Search and filter events.
+5. Add, update and delete events (Admin).
+6. Book multiple tickets.
+7. Automatically update available seats.
+8. View personal bookings.
+9. Cancel bookings.
+10. Restore seats after cancellation.
+11. Prevent duplicate event codes.
+12. Prevent booking past events or unavailable seats.
+
+# **4. Final deliverables**
+
+According to pages 3–4, you must submit:
+
+- Public GitHub repository or Git bundle.
+- Comprehensive README.md.
+- Screenshots of the application.
+- Mandatory My AI Usage section.
+- Test report.
+- Complete AI chat history in a `prompts/` folder.
+- Optional deployed application link.
+
+**Important:** Start a fresh repository after receiving the assessment. Do not reuse an earlier assessment repository.
+
+## **My suggestion**
+
+Before starting development, I recommend finalizing the backend stack because the PDF allows three choices, and the choice will affect your entire project structure.
+
+**Do you want to follow the assessment exactly with Node.js + TypeScript + Express, or do you want to explore whether a Java + Spring Boot implementation would be accepted?**
+Perfect! Then we'll use **Python + FastAPI** for the backend. This is Option 2 from your Incubyte assessment, and it fully satisfies the backend technology requirement.
+
+Your finalized project technology stack will be:
+
+# **Event Ticket Booking System – Tech Stack**
+
+**Frontend**
+
+Finalized
+
+- HTML5
+- CSS3
+- Tailwind CSS
+- React.js
+
+**Backend**
+
+Finalized
+
+- Python
+- FastAPI
+
+**Database**
+
+\- PostgreSQL
+
+**Authentication**
+
+- JWT
+- Role-based authentication (Admin/User)
+
+**Testing**
+
+- Pytest (recommended)
+- API integration testing
+- TDD (Red-Green-Refactor)
+
+**Development Tools**
+
+- VS Code
+- Postman
+- Git
+- GitHub
+- Python virtual environment
+- pip
+
+**AI Tools**
+
+- ChatGPT
+- GitHub Copilot (optional)
+
+**A few important Python packages we'll likely need:**
+
+| Package     | Purpose               |
+| ----------- | --------------------- |
+| FastAPI     | Backend API           |
+| Uvicorn     | Run FastAPI server    |
+| SQLAlchemy  | Database ORM          |
+| psycopg     | PostgreSQL connection |
+| Pydantic    | Data validation       |
+| python-jose | JWT handling          |
+| passlib     | Password hashing      |
+| pytest      | Testing               |
+| HTTPX       | API testing           |
+
+These packages are recommended implementation choices, not individually mandated by the PDF.
+
+**Our backend stack is now decided: Python + FastAPI + PostgreSQL.**
+
+We'll build the project according to the assessment requirements, including TDD, clean code, Git commits and documentation.
+Perfect! We'll use **SQLite** as the database. SQLite is also explicitly allowed in your Incubyte assessment.
+
+## **Finalized project technology stack**
+
+**Frontend**
+
+Final
+
+- HTML5
+- CSS3
+- Tailwind CSS
+- React.js
+
+  **Backend**
+
+  Final
+- Python
+- FastAPI
+
+  **Database**
+
+  Final
+- SQLite
+- SQLAlchemy (ORM)
+
+  **Authentication**
+- JWT
+- Password Hashing
+- Role-based Authentication
+
+  **Testing**
+- Pytest
+- HTTPX
+- TDD (Red-Green-Refactor)
+
+  **Development Tools**
+- VS Code
+- Postman
+- Git & GitHub
+- Uvicorn
+- Python Virtual Environment
+
+Assessment compliant
+
+All three selected technologies satisfy the PDF:
+
+- React.js for frontend.
+- Python + FastAPI for backend.
+- SQLite for database.
+
+**Next step:** We'll build the Event Ticket Booking System using this exact stack, following the assessment's requirements.
+Great! 👍 Our technology stack is finalized. We'll stick to these technologies throughout the project and follow the Incubyte assessment requirements.
+Yes! We'll divide our Event Ticket Booking System into **2 main modules**:
+
+1\. **User Module**
+
+- User Registration & Login
+- View Upcoming Events
+- Search & Filter Events
+- View Event Details
+- Book Tickets
+- View My Bookings
+- Cancel Booking
+
+2\. **Admin Module**
+
+- Admin Login
+- Admin Dashboard
+- Add New Events
+- Update Event Details
+- Delete Events
+- Manage Available Seats
+- View and Manage Events
+
+**One clarification:** You mean **Admin Module**, right? The assessment uses the term Admin, not Academy.Perfect! 👍 Final project structure will have two main modules:
+
+1. **User Module** – For customers who want to book event tickets.
+2. **Admin Module** – For managing events, seats and event details.
+
+We'll maintain separate dashboards and role-based access for both modules, while using the same backend, database and authentication system.
+
+We'll follow the Incubyte PDF requirements throughout development.Great! 😊 We'll keep this structure as our project plan:
+
+**Event Ticket Booking System**
+
+- User Module
+- Admin Module
+- React + Tailwind CSS
+- Python + FastAPI
+- SQLite
+
+We'll develop it step by step, keeping the Incubyte assessment requirements in mind.Let's set up your **Event Ticket Booking System** development environment step by step. We'll install the tools required for the frontend, backend, database and project management.
+
+I'll give you the official download links so you can install everything safely.
+
+# **1. Frontend setup**
+
+Your frontend will use React.js, HTML5, CSS3 and Tailwind CSS.
+
+[Nate Herk | AI Automation - Data Science YouTube Channel | Developer Educators](https://images.openai.com/static-rsc-4/PFTeA9krpbCGXvLEk9tWAQkNXkLh4m4u3Xz_rvLKMLJKX9teJ9qCrJGysqhSBrOySDH5Pp5rn9qOfS97LuwDHm0ok2iQpOl1WriIm4TUMjD_XIW3kWQgNeGbEaeiA3_iKBF7iyBwedm_PAAh4lIQtnUSg5NDnuUQQppliYcobJA?purpose=inline)
+
+**1. Visual Studio Code**
+
+Recommended editor
+
+Used to write both frontend and backend code.
+
+[Download VS Code](https://code.visualstudio.com/download?utm_source=chatgpt.com)
+
+[Windows 11 Color スタイルの Microsoft Teams 2025 アイコン](https://images.openai.com/static-rsc-4/4qMHcHL_z3HJ9eTOz5KTyjyw-2tuYx1RGl0CyVFH_uKIuzdIMaHqUpu6VdXjZArIVHYlDDy7VE80420pqNNm7Gkmb9vU4eQ-4KHvyLIlGSxd2yOHeA4nscFFVjnde8JF-KWx2p1E5pyBkcD5LHWj7vV-dGUl5-IjYdHUFx_VQAI?purpose=inline)
+
+**2. Node.js (LTS)**
+
+Required to run React and install frontend packages using npm.
+
+[Download Node.js](https://nodejs.org/en/download?utm_source=chatgpt.com)
+
+[File:React-icon.svg - Wikimedia Commons](https://images.openai.com/static-rsc-4/tjuq8CSZsQxTIdZtFonmGxDMC9ab1kuxbAMTay7xUOjRnFzy6g3DFGnUmpXhbemPkyGR0_vElHKNIctox1iYcGqay3smAf4wC32agNSKIrsOtt8AiamAsaeUtHPTJ31PQ8fxzKCF2EoPNk1sxzHFAlF7n9f5TlmeZ-h4QMBDzyY?purpose=inline)
+
+**3. React.js**
+
+We'll create the React project using Vite after installing Node.js. No separate download needed.
+
+[React official documentation](https://react.dev/learn?utm_source=chatgpt.com)
+
+[Tailwind CSS Logo PNG Vector (SVG) Free Download](https://images.openai.com/static-rsc-4/hCunqWZtSTQOp6kyRy6etYyXPd4hgXgCzyX8xJ4lU5Afpi5X5R1-IRiOZnp4l7GyJ7cfpvqnsgI1Enss4MD3W12uAfvVfaNzZix938uaP-BA39hy-D_Y-glDNRx_NI09r3_Uhr1FI5ooexE7ImJgRF7zHMNC14HvZapPIE6qTkI?purpose=inline)
+
+**4. Tailwind CSS**
+
+Used for designing responsive and attractive user and admin dashboards.
+
+[Tailwind CSS installation](https://tailwindcss.com/docs/installation?utm_source=chatgpt.com)
+
+# **2. Backend setup**
+
+Your backend will use Python + FastAPI.
+
+# **2. Backend setup**
+
+[GitHub - thevkrant/Login-form-using-python-tkinter](https://images.openai.com/static-rsc-4/urfnHK6zfHhc4B3R1e0oqA7y8Vz4MVLbH4OkbEzp4ebiLf4GTPEzcrMq0g_u9dOKD9WtiCsX1xicbi1zCOCmsU7j0U2CpN8O76md71nd7cu1RcWbDdn6SDRiXMKinT5IfvrkoqB5kmNDq66qlVhyACf4H_8owV3q1znxDE3C7JE?purpose=inline)
+
+**5. Python**
+
+Required
+
+Main programming language for the backend.
+
+[Download Python](https://www.python.org/downloads/?utm_source=chatgpt.com)&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.python.org\&sz=32)
+
+Python.org
+
+
+
+[FastAPI Logo PNG Vector (SVG) Free Download](https://images.openai.com/static-rsc-4/3234HTtfzpYlSxRStZofhOPAbMcq24eqzXzCmLLM7WIVxLsZgXUEDAHX5FEZ6_pwX4f6_FFhefFmdZIf9HCiPALAISHFx3ad7X1_68DqY8SxTzcwx-svS4XGrPLCDSWT5g-kyGw2JwSjoIP_469N7hdrYI7MqKc-P4NvzXiUa8U?purpose=inline)
+
+**6. FastAPI**
+
+Python framework for creating REST APIs. Install it later using pip; no separate application download is needed.
+
+[FastAPI documentation](https://fastapi.tiangolo.com/?utm_source=chatgpt.com)
+
+# **3. Database setup**
+
+You selected SQLite, so we'll use it.
+
+[Free Download SQLite Logo in Vector Formats](https://images.openai.com/static-rsc-4/4xTVn01t1WPxD08-pKJLia1IP4Eg27txL8vqYML4j7hKw2D3oT7c_-pyHXrtJPFliXkMD5H44EGTY8hwILOMR7btgsWrcwdGnmNQUuhlfNLAs4_ujaKWtnUJKdymevunuvjz7kto60B5tNh8kr9s34pMZsPEAlwZ43A_ChinDr4?purpose=inline)
+
+**7. SQLite**
+
+Selected database
+
+Our database engine. Python includes SQLite support through its built-in `sqlite3` module, so a separate installation is generally unnecessary.
+
+[SQLite official website](https://www.sqlite.org/index.html?utm_source=chatgpt.com)&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://sqlite.org\&sz=32)
+
+sqlite.org
+
+
+
+[Using llama-cookbook “Text2SQL” and really impressed! | by Alain Airom (Ayrom) | Medium](https://images.openai.com/static-rsc-4/EHVc7srtdOcnanzZZZkzijLmjCTtBIqFi1vvJyHJWPqeglYe1OqyQ_8H-ARB1Ao-zg_gLmEAggpt9Z9uW_bpLcTfTk6Ss6cEWn4DUeqpY2H390kTjCBjTkCPUs82T-vC2jGprY_mCOatfKB2l2rQyjzDAyGp7BfQbdv-F9CV3_4?purpose=inline)
+
+**8. DB Browser for SQLite**
+
+Recommended
+
+A graphical application to view database tables, records and SQL queries.
+
+[Download DB Browser](https://sqlitebrowser.org/dl/?utm_source=chatgpt.com)&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://sqlitebrowser.org\&sz=32)
+
+sqlitebrowser.org
+
+
+
+# **4. Version control and API testing**
+
+[Services | JavTech](https://images.openai.com/static-rsc-4/ClM-9PW4Rf4CK4x3LOHWlkfDwPyir9UafLcL3_9CF7AelyzHNIdayi-IAq5BZ7vyarQofbPQ1Xzky7k01wCzYLlPwcJYS67NlQCk5KMDa-Oh_lCOcLf2gARxDWLsStdC47x9OLdO7E48lP7CeE2xsY4-QrDbkfleM1huGuW9PxA?purpose=inline)
+
+**9. Git**
+
+Required
+
+Track project changes and maintain commit history as required by Incubyte.
+
+[Download Git](https://git-scm.com/downloads?utm_source=chatgpt.com)&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://git-scm.com\&sz=32)
+
+Install
+
+
+
+[Microsoft to acquire GitHub - AfterDawn](https://images.openai.com/static-rsc-4/-lb_iogiq5zXHpBnKDc8Lb24rsScaXiGkVPIhVqUjQLdgxvGSpw0LfxuG6m40ULo4Sw34iEPG3NhT0rLde4Nu301igEbmVt05UxDGMXCRON1uH7CZlh5oyG5qUhVJte8wnHKTNXHRw5gC9Apys_o0H9sBkJA7teAuSAAtkxZktY?purpose=inline)
+
+**10. GitHub**
+
+Host your project repository and submit its public link.
+
+[Open GitHub](https://github.com/?utm_source=chatgpt.com)
+
+[API Testing for DummyJSON Endpoints using Postman - DEV Community](https://images.openai.com/static-rsc-4/DxUFwVQCUCTCszvAtiFXqxke6yjArcv0ftSV8D17KZsoKP6UkrkLT30fqls6O0w7VUCFQqLK19Nhuu6gE-JpWZ3EazkxvBNmiW9iv3Rm7lMlkcIXELXzx4isgYZt_7SGhKrqFIev1abiWkti8tW3k_zK9ugb3HV7RrcswrXESng?purpose=inline)
+
+**11. Postman**
+
+Recommended
+
+Test backend APIs such as registration, login, event creation and ticket booking.
+
+[Download Postman](https://www.postman.com/downloads/?utm_source=chatgpt.com)&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.postman.com\&sz=32)
+
+Get Started for Free
+
+
+
+# **5. Final installation checklist**
+
+**Installation progress**
+
+0/7 completed
+
+**Frontend**
+
+Visual Studio Code
+
+Node.js (LTS)
+
+**Backend**
+
+Python
+
+**Database**
+
+DB Browser for SQLite (optional)
+
+**Development tools**
+
+Git
+
+GitHub account
+
+Postman
+
+# **6. Important: Things we will install later**
+
+Don't download these separately right now. We'll install them through terminal when setting up the project.
+
+**Frontend packages**
+
+- React
+- Vite
+- Tailwind CSS
+- React Router
+- Axios
+
+**Backend packages**
+
+- FastAPI
+- Uvicorn
+- SQLAlchemy
+- Pydantic
+- Python-JOSE
+- Passlib
+- Pytest
+- HTTPX
+
+## **Let's start the setup!**
+
+One thing I need to know:
+
+**Which operating system are you using on your laptop?**
+
+Windows 11
+
+Windows 10
+
+macOS
+
+Linux
+
+Continue setup
+
+I'll guide you through the installation and verify each tool before we create the project folders.Perfect! We'll set up your development environment on **Windows 11**, one step at a time. I'll explain where to download, what to select during installation, and how to verify each tool.
+
+Our project stack is:
+
+- Frontend: React + Vite + HTML + CSS + Tailwind CSS
+- Backend: Python + FastAPI
+- Database: SQLite
+- Testing: Pytest
+- Tools: VS Code, Git, GitHub and Postman
+
+**Important:** Don't install everything at once. Complete each step and verify it before moving ahead.
+
+# **Step 1. Install Visual Studio Code**
+
+[Developer studio Icons, Logos, Symbols – Free Download PNG, SVG](https://images.openai.com/static-rsc-4/GILPu0zp24qL03rxp3SNyJwdDcz7dP3lpXjZwuWcmPPZkgx5zMrAfgpTp29fN-Hnnf8MT97IclakqWR1QOJ61GLxa4xo0WKyNuJy4tfiq8Q14TNGf9t1-CSO-Ra_oBxrTerFb4dFWLbNcUG0osVhIotml8pgIS_-UHZcL3HuSik?purpose=inline)
+
+**Visual Studio Code (VS Code)**
+
+First installation
+
+Our main code editor.
+
+[Official download page](https://code.visualstudio.com/download?utm_source=chatgpt.com)
+
+Installation instructions:
+
+1. Open the download link.
+2. Select Windows.
+3. Download the User Installer (64-bit, if your laptop is x64).
+4. Open the downloaded `.exe` file.
+5. Accept the agreement.
+6. Keep the default installation location.
+7. On Additional Tasks, select:
+   - Add to PATH
+   - Add "Open with Code" action (optional)
+   - Create a desktop icon (optional)
+8. Click Install.
+
+After installation, open VS Code.
+
+**Install these extensions:**
+
+- Python (Microsoft)
+- Pylance
+- ES7+ React/Redux/React-Native snippets
+- Prettier - Code formatter
+
+You can find them in the Extensions icon on the left sidebar.
+
+[image](https://www.google.com/s2/favicons?domain=https://code.visualstudio.com\&sz=32)
+
+Visual Studio Code+1
+
+# **Step 2. Install Python**
+
+[Part II: AI — Chapter 3.1: Familiarisation with Python | Solutions for Class 9 ICSE Exploring Robotics & Artificial Intelligence | KnowledgeBoat](https://images.openai.com/static-rsc-4/-e04Bxey6vqUTFrO88fANCW1nPXeVIFiPNJeo6Kw8yPQZ8Q41SilqpodpSdyFJhWy2EVXNyL1Xn_4x8Hnn34Rk2Hv8hJgvDJ1ojmNcpBGJ90THGWn9ocNm2NADt_jIt0C2obkoNJmYls0vCArCmkfyXoXKalMJnhwArBGP-BUV8?purpose=inline)
+
+**Python 3**
+
+Backend requirement
+
+[Download Python](https://www.python.org/downloads/?utm_source=chatgpt.com)
+
+1. Open the official Python website.
+2. Download the latest stable Python 3 release compatible with FastAPI.
+3. Run the installer.
+4. **Very important:** Tick `Add Python to PATH`.
+5. Click Install Now.
+6. Wait until installation completes.
+
+**Verify Python:**
+
+Open Windows Terminal or PowerShell and execute:
+
+```
+python --version
+```
+
+Then:
+
+```
+pip --version
+```
+
+You should see the installed Python and pip versions.
+
+If `python` doesn't work, try:
+
+```
+py --version
+```
+
+[image](https://www.google.com/s2/favicons?domain=https://learn.microsoft.com\&sz=32)
+
+Microsoft Learn
+
+# **Step 3. Install Node.js**
+
+[Node.js Logo PNG, AI, EPS, CDR, PDF, SVG - iconLogoVector](https://images.openai.com/static-rsc-4/5ANKiVteKuFmwTC_nJQYBiAmqe6ohcaJDmCOzIWHztmvUYEVp567kfYp7A9edvAEOFAXlZn_Ntx7FD28tuY_bKu39l4sg8r3-CtWZYug08GAes2NDeVRr_czhvw8FGMehJ7HFtVG4982zF-8YKbVab_W_c34znXp_YOt6-Syy3U?purpose=inline)
+
+**Node.js (LTS)**
+
+Frontend requirement
+
+[Download Node.js](https://nodejs.org/en/download?utm_source=chatgpt.com)
+
+Node.js is needed to run React and Vite and install frontend dependencies.
+
+1. Open the official website.
+2. Select the LTS version.
+3. Download the Windows Installer (`.msi`).
+4. Run the installer.
+5. Keep default settings.
+6. Complete installation.
+
+**Verify in a NEW PowerShell window:**
+
+```
+node --version
+```
+
+```
+npm --version
+```
+
+Both commands should display version numbers.
+
+[image](https://www.google.com/s2/favicons?domain=https://learn.microsoft.com\&sz=32)
+
+Microsoft Learn
+
+# **Step 4. Install Git**
+
+[Services | JavTech](https://images.openai.com/static-rsc-4/ClM-9PW4Rf4CK4x3LOHWlkfDwPyir9UafLcL3_9CF7AelyzHNIdayi-IAq5BZ7vyarQofbPQ1Xzky7k01wCzYLlPwcJYS67NlQCk5KMDa-Oh_lCOcLf2gARxDWLsStdC47x9OLdO7E48lP7CeE2xsY4-QrDbkfleM1huGuW9PxA?purpose=inline)
+
+**Git for Windows**
+
+Required
+
+[Download Git](https://git-scm.com/downloads?utm_source=chatgpt.com)
+
+1. Open the download page.
+2. Select Windows.
+3. Download Git for Windows.
+4. Run the installer.
+5. Keep the recommended default options.
+6. Complete installation.
+
+**Verify:**
+
+```
+git --version
+```
+
+You should see the Git version.
+
+# **Step 5. Set up GitHub**
+
+[Icon Github #154266 - Free Icons Library](https://images.openai.com/static-rsc-4/_0piA3L54DGDQNto-slbpZTbWHRToSjKRUNDlHYLS7t7XMpTIIkB16imuMU6TEHHj3G4VNGUb4WHmykQ9fYtyv9HYrPcsHW7blgzchQ0piX92Y86GPsrnk5LC4kftDH2t_zDKYPipvY5Ww5qoDv4gpLebUcx6CkHFmfPCx57sxc?purpose=inline)
+
+**GitHub**
+
+Required for submission
+
+[Open GitHub](https://github.com/?utm_source=chatgpt.com)
+
+- Create a GitHub account if you don't already have one.
+- We'll create a fresh repository for this assessment.
+- Later, we'll connect Git with GitHub and push our project.
+
+No separate desktop installation is necessary.
+
+# **Step 6. Database setup – SQLite**
+
+[Free Download SQLite Logo in Vector Formats](https://images.openai.com/static-rsc-4/4xTVn01t1WPxD08-pKJLia1IP4Eg27txL8vqYML4j7hKw2D3oT7c_-pyHXrtJPFliXkMD5H44EGTY8hwILOMR7btgsWrcwdGnmNQUuhlfNLAs4_ujaKWtnUJKdymevunuvjz7kto60B5tNh8kr9s34pMZsPEAlwZ43A_ChinDr4?purpose=inline)
+
+**SQLite**
+
+Selected database
+
+[SQLite official download](https://www.sqlite.org/download.html?utm_source=chatgpt.com)
+
+Good news! Python already includes the `sqlite3` module.
+
+So we don't need to install a separate database server.
+
+**Verify SQLite:**
+
+Open PowerShell:
+
+```
+python -c "import sqlite3; print(sqlite3.sqlite_version)"
+```
+
+If it displays a version number, SQLite is working.
+
+**Optional: DB Browser for SQLite**
+
+This provides a graphical interface to view database tables and records.
+
+[Download DB Browser for SQLite](https://sqlitebrowser.org/dl/?utm_source=chatgpt.com)
+
+# **Step 7. Install Postman**
+
+[Postman Launches New Web Client to Simplify API Development](https://images.openai.com/static-rsc-4/xAKAxbWyRbo6AKICTl7T80ar4uisZ3h_bGWLDw_Wspmg5AgRWR7bU10-GknLms5joWlyV7BOHV7mVTyP5KfSzun8TMvPFtoACrow-NvYdJnpnIy6eqajPEqa6igC9Hzh0qOHyfaOHKpV0CmOTH7p1PmORP5oGS7FSFdWTeGRrg0?purpose=inline)
+
+**Postman**
+
+Recommended
+
+[Download Postman](https://www.postman.com/downloads/?utm_source=chatgpt.com)
+
+We'll use Postman to test our FastAPI endpoints, including:
+
+- Register
+- Login
+- Create Event
+- Book Tickets
+- Cancel Booking
+
+# **Step 8. Backend packages (install later)**
+
+Once Python is installed, we'll install these packages inside our project-specific virtual environment:
+
+| Package     | Purpose              |
+| ----------- | -------------------- |
+| FastAPI     | REST API development |
+| Uvicorn     | Run backend server   |
+| SQLAlchemy  | Database operations  |
+| Pydantic    | Data validation      |
+| python-jose | JWT authentication   |
+| Passlib     | Password hashing     |
+| Pytest      | Testing              |
+| HTTPX       | API testing          |
+
+# **Step 9. Frontend packages (install later)**
+
+We'll install these using npm:
+
+| Package      | Purpose                   |
+| ------------ | ------------------------- |
+| React        | Frontend UI               |
+| Vite         | React project setup       |
+| Tailwind CSS | Styling                   |
+| React Router | Page navigation           |
+| Axios        | Backend API communication |
+
+These do not need separate downloads.
+
+# **Installation checklist**
+
+**Windows 11 setup**
+
+0/8
+
+VS Code installed
+
+Python installed
+
+Node.js installed
+
+Git installed
+
+GitHub account ready
+
+SQLite verified
+
+Postman installed
+
+DB Browser installed (optional)
+
+## **Let's do this practically!**
+
+Start with **Step 1: VS Code installation**.
+
+After that, install Python, Node.js and Git.
+
+When you finish, send me the output of these commands from PowerShell:
+
+```
+code --version
+python --version
+node --version
+npm --version
+git --version
+```
+
+We'll check whether everything is installed correctly before moving to the next stage: **creating your Event Ticket Booking System project structure and setting up React + FastAPI + SQLite.**
+
+No need to rush. We'll build it properly, step by step. 😊
+Great! 👍 Now let's verify that all installations are working correctly.
+
+### **Step 1: Open PowerShell**
+
+Press `Windows + X` → select **Terminal**.
+
+Copy and run these commands one by one:
+
+```
+code --version
+```
+
+```
+python --version
+```
+
+```
+node --version
+```
+
+```
+npm --version
+```
+
+```
+git --version
+```
+
+### **Step 2: Send me the output**
+
+You can copy-paste the output here or send a screenshot.
+
+I'll verify everything and then we'll move to:
+
+**Step 3: Create the Event Ticket Booking System project folder and set up the React + FastAPI + SQLite structure.**
+Achha, no problem! 😊 Basic installations repeat nahi karte.
+
+Ab hum directly **actual project setup** start karenge.
+
+### **Next step: Project folder structure**
+
+Sabse pehle hum ek main folder banayenge:
+
+```
+Event-Ticket-Booking-System/
+│
+├── frontend/
+│
+├── backend/
+│
+├── prompts/
+│
+└── README.md
+```
+
+- `frontend` – React + Tailwind CSS
+- `backend` – Python + FastAPI + SQLite
+- `prompts` – Assessment ke liye AI chat history
+- `README.md` – Project documentation
+
+**Ek baat batao:** Kya tumne abhi tak VS Code mein koi project folder create kiya hai, ya hum fresh project folder banayein?Haan, bilkul! Project ke andar ek separate folder rakhenge jisme development ke screenshots save honge.
+
+Updated folder structure:
+
+```
+Event-Ticket-Booking-System/
+│
+├── frontend/
+├── backend/
+├── screenshots/
+│   ├── setup/
+│   ├── user-module/
+│   └── admin-module/
+│
+├── prompts/
+└── README.md
+```
+
+**Screenshots folder mein save karna hai:**
+
+- Software installation screenshots
+- Project setup screenshots
+- Frontend UI screenshots
+- Backend API screenshots
+- Database screenshots
+- User and Admin dashboard screenshots
+
+Isse project development ka complete visual record rahega.
+
+**Ab VS Code mein fresh folder&#x20;**`Event-Ticket-Booking-System`**&#x20;create karo.** Uske andar `screenshots` folder bhi bana lena. 😊Bilkul! 👍 Hum isi order mein project complete karenge.
+
+## **Our development sequence**
+
+1. **Backend development**&#x20;
+
+   First
+
+   Python + FastAPI + SQLite
+
+   - Backend folder setup
+   - Database configuration
+   - User and Admin authentication
+   - APIs and business logic
+   - Backend testing (TDD)
+
+2. **Frontend development**
+
+   React + Tailwind CSS
+
+   - User module
+   - Admin module
+   - API integration
+   - Responsive UI
+
+3. **Screenshots**
+
+   Save project setup, database, API testing and UI screenshots in `screenshots/`.
+
+4. **AI Chat History**
+
+   Save complete AI conversation exports in `prompts/`, as required by Incubyte. No summaries or edited histories.
+
+**One important thing:** We'll also maintain Git commits throughout development, rather than leaving all version control until the end.
+
+### **Let's start with Backend Setup.**
+
+First create the main folder:
+
+`Event-Ticket-Booking-System`
+
+Inside it, create only:
+
+`backend`
+
+We'll set up the Python virtual environment and FastAPI inside this folder first. 😊Perfect! 👍 Now let's set up the Python backend.
+
+### **Step 1: Open backend folder in VS Code**
+
+1. Open VS Code.
+2. Click **File → Open Folder**.
+3. Select `Event-Ticket-Booking-System/backend`.
+4. Click Select Folder.
+
+### **Step 2: Open terminal**
+
+In VS Code, click **Terminal → New Terminal**.
+
+Make sure the terminal path ends with:
+
+```
+Event-Ticket-Booking-System\backend
+```
+
+### **Step 3: Create Python virtual environment**
+
+Run:
+
+```
+python -m venv venv
+```
+
+Activate it:
+
+```
+.\venv\Scripts\Activate.ps1
+```
+
+If successful, your terminal should show `(venv)` at the beginning.
+
+### **Step 4: Upgrade pip**
+
+```
+python -m pip install --upgrade pip
+```
+
+### **Step 5: Install FastAPI and Uvicorn**
+
+```
+pip install "fastapi[standard]"
+```
+
+This installs FastAPI and the standard dependencies needed to run the development server.
+
+### **Your turn**
+
+Complete these five steps and tell me:
+
+**Is&#x20;**`(venv)`**&#x20;visible at the beginning of your VS Code terminal?**
+
+Then we'll configure SQLite, SQLAlchemy and the backend folder structure.
+Perfect! Ab hum poore **Event Ticket Booking System** ka folder structure finalize karte hain.
+
+Tumhara selected stack:
+
+- Frontend: React + Vite + Tailwind CSS
+- Backend: Python + FastAPI
+- Database: SQLite
+- Testing: Pytest
+- Modules: User + Admin
+
+Main structure Incubyte assessment ke requirements ke according rahega. Backend pehle develop karenge, frontend baad mein.
+
+# **1. Complete project folder structure**
+
+VS Code Explorer mein ye structure create karna hai:
+
+```
+
+Event-Ticket-Booking-System/
+│
+├── backend/
+│   │
+│   ├── venv/
+│   │
+│   ├── app/
+│   │   ├── __init__.py
+│   │   ├── main.py
+│   │   │
+│   │   ├── core/
+│   │   │   ├── __init__.py
+│   │   │   ├── config.py
+│   │   │   └── security.py
+│   │   │
+│   │   ├── database/
+│   │   │   ├── __init__.py
+│   │   │   ├── connection.py
+│   │   │   └── base.py
+│   │   │
+│   │   ├── models/
+│   │   │   ├── __init__.py
+│   │   │   ├── user.py
+│   │   │   ├── event.py
+│   │   │   └── booking.py
+│   │   │
+│   │   ├── schemas/
+│   │   │   ├── __init__.py
+│   │   │   ├── user.py
+│   │   │   ├── event.py
+│   │   │   └── booking.py
+│   │   │
+│   │   ├── routers/
+│   │   │   ├── __init__.py
+│   │   │   ├── auth.py
+│   │   │   ├── events.py
+│   │   │   └── bookings.py
+│   │   │
+│   │   ├── services/
+│   │   │   ├── __init__.py
+│   │   │   ├── auth_service.py
+│   │   │   ├── event_service.py
+│   │   │   └── booking_service.py
+│   │   │
+│   │   └── dependencies/
+│   │       ├── __init__.py
+│   │       └── auth.py
+│   │
+│   ├── tests/
+│   │   ├── __init__.py
+│   │   ├── test_auth.py
+│   │   ├── test_events.py
+│   │   └── test_bookings.py
+│   │
+│   ├── requirements.txt
+│   └── .env
+│
+├── frontend/
+│   │
+│   ├── public/
+│   │
+│   ├── src/
+│   │   ├── assets/
+│   │   │
+│   │   ├── components/
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── Footer.jsx
+│   │   │   └── ProtectedRoute.jsx
+│   │   │
+│   │   ├── pages/
+│   │   │   ├── auth/
+│   │   │   │   ├── Login.jsx
+│   │   │   │   └── Register.jsx
+│   │   │   │
+│   │   │   ├── user/
+│   │   │   │   ├── UserDashboard.jsx
+│   │   │   │   ├── EventDetails.jsx
+│   │   │   │   └── MyBookings.jsx
+│   │   │   │
+│   │   │   └── admin/
+│   │   │       ├── AdminDashboard.jsx
+│   │   │       ├── AddEvent.jsx
+│   │   │       ├── ManageEvents.jsx
+│   │   │       └── ManageSeats.jsx
+│   │   │
+│   │   ├── services/
+│   │   │   └── api.js
+│   │   │
+│   │   ├── context/
+│   │   │   └── AuthContext.jsx
+│   │   │
+│   │   ├── routes/
+│   │   │   └── AppRoutes.jsx
+│   │   │
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── index.css
+│   │
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+│
+├── screenshots/
+│   ├── setup/
+│   ├── backend/
+│   ├── database/
+│   ├── frontend/
+│   ├── user-module/
+│   └── admin-module/
+│
+├── prompts/
+│
+├── README.md
+├── .gitignore
+└── .env.example
+
+```
+
+# **2. What each backend folder will do**
+
+| Folder       | Responsibility                   |
+| ------------ | -------------------------------- |
+| core         | Configuration and security       |
+| database     | SQLite connection                |
+| models       | Database tables                  |
+| schemas      | Request/response validation      |
+| routers      | REST API endpoints               |
+| services     | Business logic                   |
+| dependencies | Authentication and authorization |
+| tests        | Automated test cases             |
+
+# **3. Two main modules**
+
+**User Module**
+
+- Register and Login
+- Browse Events
+- Search and Filter
+- Book Tickets
+- My Bookings
+- Cancel Booking
+
+**Admin Module**
+
+- Admin Login
+- Admin Dashboard
+- Add Events
+- Update Events
+- Delete Events
+- Manage Available Seats
+
+# **4. Important project files**
+
+Some files have special purposes:
+
+- `main.py` – Main entry point of FastAPI.
+- `connection.py` – SQLite database connection.
+- `models/` – User, Event and Booking tables.
+- `security.py` – Password hashing and JWT utilities.
+- `requirements.txt` – Python dependencies.
+- `package.json` – Frontend dependencies.
+- `README.md` – Project explanation and setup instructions.
+- `.gitignore` – Prevents uploading unnecessary files such as `venv`, `.env` and generated files.
+
+**Note:** `venv/` will exist locally but must not be uploaded to GitHub. The SQLite database file will be generated when we initialize the database.
+
+# **5. What to create right now**
+
+Current task
+
+Abhi sirf folders and empty files ka structure create karo. Code likhna start mat karna.
+
+Pehle backend structure complete karenge, phir frontend structure.
+
+Once done, we'll start with:
+
+**Backend Step 1 – Database configuration and SQLAlchemy setup.**
+
+We'll write tests before implementing the business functionality, as required by Incubyte's TDD guidelines.
+Bilkul! Ab hum **Backend ke Models** ka code likhenge. Is project mein 3 model files hain:
+
+1. `user.py` – User aur Admin ki details
+2. `event.py` – Events ki details
+3. `booking.py` – Ticket bookings ki details
+
+Hum **SQLAlchemy 2.0 style + SQLite** use karenge.
+
+Pehle `backend/app/database/base.py` mein ye code rakho.
+
+### **1.&#x20;**`database/base.py`
+
+```
+
+from sqlalchemy.orm import DeclarativeBase
+
+
+class Base(DeclarativeBase):
+    pass
+
+```
+
+### **2.&#x20;**`models/user.py`
+
+Is file mein registered users aur admins ka data store hoga.
+
+```
+
+from sqlalchemy import Column, Integer, String, DateTime
+from sqlalchemy.orm import relationship
+from sqlalchemy.sql import func
+
+from app.database.base import Base
+
+
+class User(Base):
+    __tablename__ = "users"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String(100), nullable=False)
+    email = Column(String(150), unique=True, index=True, nullable=False)
+    password_hash = Column(String(255), nullable=False)
+
+    role = Column(String(20), default="user", nullable=False)
+
+    created_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False
+    )
+
+    bookings = relationship(
+        "Booking",
+        back_populates="user"
+    )
+
+```
+
+### **3.&#x20;**`models/event.py`
+
+Is file mein event ki information aur available seats store hongi.
+
+```
+
+from sqlalchemy import Column, Integer, String, Float, DateTime
+from sqlalchemy.orm import relationship
+
+from app.database.base import Base
+
+
+class Event(Base):
+    __tablename__ = "events"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    event_code = Column(
+        String(50),
+        unique=True,
+        index=True,
+        nullable=False
+    )
+
+    name = Column(String(150), nullable=False)
+    venue = Column(String(200), nullable=False)
+    category = Column(String(100), nullable=False)
+
+    date_time = Column(DateTime, nullable=False)
+
+    ticket_price = Column(Float, nullable=False)
+    available_seats = Column(Integer, nullable=False, default=0)
+
+    bookings = relationship(
+        "Booking",
+        back_populates="event"
+    )
+
+```
+
+### **4.&#x20;**`models/booking.py`
+
+Is file mein booking details, tickets ki quantity, total price aur booking status store hoga.
+
+```
+
+from sqlalchemy import (
+    Column,
+    Integer,
+    Float,
+    DateTime,
+    String,
+    ForeignKey
+)
+from sqlalchemy.orm import relationship
+from sqlalchemy.sql import func
+
+from app.database.base import Base
+
+
+class Booking(Base):
+    __tablename__ = "bookings"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=False
+    )
+
+    event_id = Column(
+        Integer,
+        ForeignKey("events.id"),
+        nullable=False
+    )
+
+    ticket_quantity = Column(Integer, nullable=False)
+
+    total_price = Column(Float, nullable=False)
+
+    booked_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False
+    )
+
+    status = Column(
+        String(20),
+        default="confirmed",
+        nullable=False
+    )
+
+    user = relationship(
+        "User",
+        back_populates="bookings"
+    )
+
+    event = relationship(
+        "Event",
+        back_populates="bookings"
+    )
+
+```
+
+### **5.&#x20;**`models/__init__.py`
+
+Is file mein ye imports rakho:
+
+```
+
+from app.models.user import User
+from app.models.event import Event
+from app.models.booking import Booking
+
+```
+
+### **Models ka relationship**
+
+**User Model**
+
+One user can have multiple bookings.
+
+**Booking Model**
+
+Connects a user with an event.
+
+**Event Model**
+
+One event can have multiple bookings.
+
+**Important:** Abhi humne database tables ke models define kiye hain. Tables create karna aur database connection setup karna next step hai. Booking ke time seats reduce karna, total price calculate karna aur cancellation par seats restore karna service layer mein implement karenge.
+
+**Abhi ye files create karke code paste karo.** Complete hone par bata dena; phir hum database connection (`connection.py`) setup karenge aur models ko test karenge.

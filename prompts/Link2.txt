@@ -1,0 +1,1953 @@
+Bilkul! Ab hum **Backend ke Models** ka code likhenge. Is project mein 3 model files hain:
+
+1. `user.py` – User aur Admin ki details
+2. `event.py` – Events ki details
+3. `booking.py` – Ticket bookings ki details
+
+Hum **SQLAlchemy 2.0 style + SQLite** use karenge.
+
+Pehle `backend/app/database/base.py` mein ye code rakho.
+
+### **1.&#x20;**`database/base.py`
+
+```
+
+from sqlalchemy.orm import DeclarativeBase
+
+
+class Base(DeclarativeBase):
+    pass
+
+```
+
+### **2.&#x20;**`models/user.py`
+
+Is file mein registered users aur admins ka data store hoga.
+
+```
+
+from sqlalchemy import Column, Integer, String, DateTime
+from sqlalchemy.orm import relationship
+from sqlalchemy.sql import func
+
+from app.database.base import Base
+
+
+class User(Base):
+    __tablename__ = "users"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String(100), nullable=False)
+    email = Column(String(150), unique=True, index=True, nullable=False)
+    password_hash = Column(String(255), nullable=False)
+
+    role = Column(String(20), default="user", nullable=False)
+
+    created_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False
+    )
+
+    bookings = relationship(
+        "Booking",
+        back_populates="user"
+    )
+
+```
+
+### **3.&#x20;**`models/event.py`
+
+Is file mein event ki information aur available seats store hongi.
+
+```
+
+from sqlalchemy import Column, Integer, String, Float, DateTime
+from sqlalchemy.orm import relationship
+
+from app.database.base import Base
+
+
+class Event(Base):
+    __tablename__ = "events"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    event_code = Column(
+        String(50),
+        unique=True,
+        index=True,
+        nullable=False
+    )
+
+    name = Column(String(150), nullable=False)
+    venue = Column(String(200), nullable=False)
+    category = Column(String(100), nullable=False)
+
+    date_time = Column(DateTime, nullable=False)
+
+    ticket_price = Column(Float, nullable=False)
+    available_seats = Column(Integer, nullable=False, default=0)
+
+    bookings = relationship(
+        "Booking",
+        back_populates="event"
+    )
+
+```
+
+### **4.&#x20;**`models/booking.py`
+
+Is file mein booking details, tickets ki quantity, total price aur booking status store hoga.
+
+```
+
+from sqlalchemy import (
+    Column,
+    Integer,
+    Float,
+    DateTime,
+    String,
+    ForeignKey
+)
+from sqlalchemy.orm import relationship
+from sqlalchemy.sql import func
+
+from app.database.base import Base
+
+
+class Booking(Base):
+    __tablename__ = "bookings"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=False
+    )
+
+    event_id = Column(
+        Integer,
+        ForeignKey("events.id"),
+        nullable=False
+    )
+
+    ticket_quantity = Column(Integer, nullable=False)
+
+    total_price = Column(Float, nullable=False)
+
+    booked_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False
+    )
+
+    status = Column(
+        String(20),
+        default="confirmed",
+        nullable=False
+    )
+
+    user = relationship(
+        "User",
+        back_populates="bookings"
+    )
+
+    event = relationship(
+        "Event",
+        back_populates="bookings"
+    )
+
+```
+
+### **5.&#x20;**`models/__init__.py`
+
+Is file mein ye imports rakho:
+
+```
+
+from app.models.user import User
+from app.models.event import Event
+from app.models.booking import Booking
+
+```
+
+### **Models ka relationship**
+
+**User Model**
+
+One user can have multiple bookings.
+
+**Booking Model**
+
+Connects a user with an event.
+
+**Event Model**
+
+One event can have multiple bookings.
+
+**Important:** Abhi humne database tables ke models define kiye hain. Tables create karna aur database connection setup karna next step hai. Booking ke time seats reduce karna, total price calculate karna aur cancellation par seats restore karna service layer mein implement karenge.
+
+**Abhi ye files create karke code paste karo.** Complete hone par bata dena; phir hum database connection (`connection.py`) setup karenge aur models ko test karenge.Yes, the code I provided is complete for the three basic SQLAlchemy model files (user.py, event.py, and booking.py), along with base.py and models/__init__.py.
+
+However, the backend is not complete yet. A few important things remain:
+File / Feature	Status
+User model	Code provided
+Event model	Code provided
+Booking model	Code provided
+Database connection	Pending
+Table creation	Pending
+Authentication and authorization	Pending
+Booking and cancellation logic	Pending
+API endpoints and tests	Pending
+
+One improvement before we proceed: The current models use Float for ticket prices. For a more reliable ticket-booking application, I recommend changing this to Numeric (decimal-based prices) to avoid floating-point rounding issues.
+
+So, consider these model files our initial implementation, not the complete backend.
+
+Next, we'll finalize the models and then set up the SQLite database connection.Okay! Models complete hone ke baad ab hum **Database Module** par kaam karenge.
+
+Is module mein SQLite database connection, SQLAlchemy session management aur table creation setup hoga.
+
+We'll create these 2 files first:
+
+1. `backend/app/database/connection.py`
+2. `backend/app/database/base.py` (already created; we'll keep its existing code).
+
+### **1.&#x20;**`database/connection.py`
+
+```
+
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+
+DATABASE_URL = "sqlite:///./event_booking.db"
+
+engine = create_engine(
+    DATABASE_URL,
+    connect_args={"check_same_thread": False}
+)
+
+SessionLocal = sessionmaker(
+    autocommit=False,
+    autoflush=False,
+    bind=engine
+)
+
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+```
+
+### **2.&#x20;**`database/base.py`
+
+Keep this code:
+
+```
+
+from sqlalchemy.orm import DeclarativeBase
+
+
+class Base(DeclarativeBase):
+    pass
+
+```
+
+### **3.&#x20;**`database/__init__.py`
+
+Keep it empty for now.
+
+### **What this module does**
+
+- Connects your FastAPI backend to SQLite.
+- Creates database sessions.
+- Provides a reusable database dependency for API routes.
+- Closes database sessions after requests.
+
+Database connection code ready
+
+**Next:** We'll create the database initialization logic and connect it with `main.py`, so SQLAlchemy can create the User, Event and Booking tables.
+
+First, paste this code and tell me when it's done.Sure! Ab hum **Database Initialization Module** ka code likhenge. Isse SQLite database mein automatically `users`, `events` aur `bookings` tables create hongi.
+
+### **1.&#x20;**`database/base.py`
+
+```
+
+from sqlalchemy.orm import DeclarativeBase
+
+
+class Base(DeclarativeBase):
+    pass
+
+```
+
+### **2.&#x20;**`database/connection.py`
+
+```
+
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+
+DATABASE_URL = "sqlite:///./event_booking.db"
+
+engine = create_engine(
+    DATABASE_URL,
+    connect_args={"check_same_thread": False}
+)
+
+SessionLocal = sessionmaker(
+    autocommit=False,
+    autoflush=False,
+    bind=engine
+)
+
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+```
+
+### **3.&#x20;**`database/init_db.py`
+
+```
+
+from app.database.connection import engine
+from app.database.base import Base
+
+# Import all models so SQLAlchemy registers their tables
+from app.models.user import User
+from app.models.event import Event
+from app.models.booking import Booking
+
+
+def create_tables():
+    Base.metadata.create_all(bind=engine)
+
+
+if __name__ == "__main__":
+    create_tables()
+    print("Database tables created successfully!")
+
+```
+
+### **4.&#x20;**`database/__init__.py`
+
+Keep this file empty.
+
+### **5. Run and verify**
+
+Open the terminal inside the `backend` folder. Make sure your virtual environment is activated, then run:
+
+```
+python -m app.database.init_db
+```
+
+Expected output:
+
+```
+Database tables created successfully!
+```
+
+A file named `event_booking.db` should appear inside your `backend` folder.
+
+Database initialization code complete
+
+**Important:** This creates the tables, but does not yet implement registration, login or booking functionality.
+
+Run the command and tell me whether it works. Then we'll move to the next backend module.Perfect! Now we'll create the **Schemas Module** using Pydantic.
+
+Models define how data is stored in the database, whereas schemas define how data is received from the frontend and returned by the API.
+
+We'll create 3 files.
+
+## **1.&#x20;**`schemas/user.py`
+
+Handles user registration, login and user responses.
+
+```
+
+from pydantic import BaseModel, EmailStr, ConfigDict, Field
+
+
+class UserRegister(BaseModel):
+    name: str = Field(min_length=2, max_length=100)
+    email: EmailStr
+    password: str = Field(min_length=8, max_length=128)
+
+
+class UserLogin(BaseModel):
+    email: EmailStr
+    password: str
+
+
+class UserResponse(BaseModel):
+    id: int
+    name: str
+    email: EmailStr
+    role: str
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class TokenResponse(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+
+```
+
+## **2.&#x20;**`schemas/event.py`
+
+Handles event creation, updating and displaying event details.
+
+```
+
+from datetime import datetime
+from decimal import Decimal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class EventCreate(BaseModel):
+    event_code: str = Field(min_length=2, max_length=50)
+    name: str = Field(min_length=2, max_length=150)
+    venue: str = Field(min_length=2, max_length=200)
+    category: str = Field(min_length=2, max_length=100)
+    date_time: datetime
+    ticket_price: Decimal = Field(gt=0, max_digits=10, decimal_places=2)
+    available_seats: int = Field(ge=0)
+
+
+class EventUpdate(BaseModel):
+    name: str | None = Field(default=None, min_length=2, max_length=150)
+    venue: str | None = Field(default=None, min_length=2, max_length=200)
+    category: str | None = Field(default=None, min_length=2, max_length=100)
+    date_time: datetime | None = None
+    ticket_price: Decimal | None = Field(
+        default=None, gt=0, max_digits=10, decimal_places=2
+    )
+
+
+class EventResponse(BaseModel):
+    id: int
+    event_code: str
+    name: str
+    venue: str
+    category: str
+    date_time: datetime
+    ticket_price: Decimal
+    available_seats: int
+
+    model_config = ConfigDict(from_attributes=True)
+
+```
+
+## **3.&#x20;**`schemas/booking.py`
+
+Handles ticket booking, booking details and cancellation responses.
+
+```
+
+from datetime import datetime
+from decimal import Decimal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class BookingCreate(BaseModel):
+    ticket_quantity: int = Field(ge=1)
+
+
+class BookingResponse(BaseModel):
+    id: int
+    user_id: int
+    event_id: int
+    ticket_quantity: int
+    total_price: Decimal
+    booked_at: datetime
+    status: str
+
+    model_config = ConfigDict(from_attributes=True)
+
+```
+
+## **4.&#x20;**`schemas/__init__.py`
+
+Keep this file empty for now.
+
+## **5. Install email validation dependency**
+
+Because we are using Pydantic's `EmailStr`, install `email-validator` in your activated backend virtual environment:
+
+```
+pip install email-validator
+```
+
+## **Final schema structure**
+
+```
+schemas/
+│
+├── __init__.py
+├── user.py
+├── event.py
+└── booking.py
+```
+
+Schema module code provided
+
+**Important:** These schemas validate incoming and outgoing API data. Business rules such as preventing past-event bookings, checking available seats and restricting event management to Admins will be implemented in the service and authorization layers.
+
+Once you've added these files, we'll move to the **Security Module (**`core/security.py`**)** for password hashing and JWT authentication.
+Now we'll create the **Routes Module** for the Event Ticket Booking System using FastAPI.
+
+We'll create three route files:
+
+1. `auth.py` – Registration and Login
+2. `events.py` – Event management and search
+3. `bookings.py` – Ticket booking and cancellation
+
+**Important:** Routes handle HTTP requests. Database operations and business rules should stay in the service layer. We'll connect these routes to services and authentication dependencies.
+
+## **1.&#x20;**`routers/auth.py`
+
+Handles registration and login.
+
+```
+
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+
+from app.database.connection import get_db
+from app.schemas.user import UserRegister, UserLogin, UserResponse, TokenResponse
+from app.services.auth_service import register_user, login_user
+
+router = APIRouter(prefix="/api/auth", tags=["Authentication"])
+
+
+@router.post("/register", response_model=UserResponse, status_code=201)
+def register(payload: UserRegister, db: Session = Depends(get_db)):
+    return register_user(db, payload)
+
+
+@router.post("/login", response_model=TokenResponse)
+def login(payload: UserLogin, db: Session = Depends(get_db)):
+    return login_user(db, payload)
+
+```
+
+## **2.&#x20;**`routers/events.py`
+
+Handles event creation, listing, searching, updating, deleting and adding seats.
+
+```
+
+from fastapi import APIRouter, Depends, Query, status
+from sqlalchemy.orm import Session
+
+from app.database.connection import get_db
+from app.schemas.event import EventCreate, EventUpdate, EventResponse
+from app.services.event_service import (
+    create_event,
+    get_events,
+    search_events,
+    update_event,
+    delete_event,
+    add_event_seats
+)
+from app.dependencies.auth import get_current_user, require_admin
+
+router = APIRouter(prefix="/api/events", tags=["Events"])
+
+
+@router.post("/", response_model=EventResponse, status_code=201)
+def create_new_event(
+    payload: EventCreate,
+    db: Session = Depends(get_db),
+    admin=Depends(require_admin)
+):
+    return create_event(db, payload)
+
+
+@router.get("/", response_model=list[EventResponse])
+def list_events(
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user)
+):
+    return get_events(db)
+
+
+# Keep /search before any /{event_id} route.
+@router.get("/search", response_model=list[EventResponse])
+def find_events(
+    q: str | None = Query(default=None),
+    category: str | None = Query(default=None),
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user)
+):
+    return search_events(db, q, category)
+
+
+@router.put("/{event_id}", response_model=EventResponse)
+def edit_event(
+    event_id: int,
+    payload: EventUpdate,
+    db: Session = Depends(get_db),
+    admin=Depends(require_admin)
+):
+    return update_event(db, event_id, payload)
+
+
+@router.delete("/{event_id}", status_code=status.HTTP_204_NO_CONTENT)
+def remove_event(
+    event_id: int,
+    db: Session = Depends(get_db),
+    admin=Depends(require_admin)
+):
+    delete_event(db, event_id)
+
+
+@router.post("/{event_id}/add-seats", response_model=EventResponse)
+def add_seats(
+    event_id: int,
+    quantity: int = Query(ge=1),
+    db: Session = Depends(get_db),
+    admin=Depends(require_admin)
+):
+    return add_event_seats(db, event_id, quantity)
+
+```
+
+## **3.&#x20;**`routers/bookings.py`
+
+Handles ticket booking, viewing personal bookings and cancellation.
+
+```
+
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+
+from app.database.connection import get_db
+from app.schemas.booking import BookingCreate, BookingResponse
+from app.services.booking_service import (
+    create_booking,
+    get_user_bookings,
+    cancel_booking
+)
+from app.dependencies.auth import get_current_user
+
+router = APIRouter(prefix="/api", tags=["Bookings"])
+
+
+@router.post(
+    "/events/{event_id}/book",
+    response_model=BookingResponse,
+    status_code=201
+)
+def book_event(
+    event_id: int,
+    payload: BookingCreate,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user)
+):
+    return create_booking(db, event_id, current_user.id, payload)
+
+
+@router.get("/bookings/me", response_model=list[BookingResponse])
+def my_bookings(
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user)
+):
+    return get_user_bookings(db, current_user.id)
+
+
+@router.post("/bookings/{booking_id}/cancel", response_model=BookingResponse)
+def cancel_my_booking(
+    booking_id: int,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user)
+):
+    return cancel_booking(db, booking_id, current_user.id)
+
+```
+
+## **4.&#x20;**`routers/__init__.py`
+
+Keep this file empty.
+
+## **5. Important: Add the routers to&#x20;**`main.py`
+
+We'll use this code when connecting all routes:
+
+```
+
+from fastapi import FastAPI
+
+from app.routers import auth, events, bookings
+
+app = FastAPI(
+    title="Event Ticket Booking System",
+    description="API for managing events and ticket bookings",
+    version="1.0.0"
+)
+
+app.include_router(auth.router)
+app.include_router(events.router)
+app.include_router(bookings.router)
+
+
+@app.get("/")
+def home():
+    return {"message": "Event Ticket Booking System API is running"}
+
+```
+
+## **Routes completed**
+
+| Module         | Endpoints | Purpose                              |
+| -------------- | --------- | ------------------------------------ |
+| Authentication | 2         | Register, Login                      |
+| Events         | 5         | Create, List, Search, Update, Delete |
+| Event seats    | 1         | Add seats                            |
+| Bookings       | 3         | Book, View, Cancel                   |
+
+11 API endpoints defined
+
+**Important before running:** These route files depend on `auth_service.py`, `event_service.py`, `booking_service.py` and `dependencies/auth.py`, which we haven't implemented yet. So the routes are defined, but the backend won't run until those modules are ready.
+
+Next, we'll implement the **Security Module** (`core/security.py`) and authentication dependencies. Then we'll write the service-layer code that makes these endpoints work.
+Now we'll implement the **Services Module**. This is where the actual business logic of your Event Ticket Booking System will live.
+
+We'll create three files:
+
+1. `auth_service.py` – User registration, password verification and login.
+2. `event_service.py` – Create, search, update, delete events and add seats.
+3. `booking_service.py` – Book tickets, view bookings and cancel bookings.
+
+These services will use the models, schemas and database connection we've already created.
+
+**One important dependency:** The authentication service expects `core/security.py` to provide `get_password_hash()`, `verify_password()` and `create_access_token()`. We'll implement that security file separately.
+
+## **1.&#x20;**`services/auth_service.py`
+
+Handles registration and login.
+
+```
+
+from fastapi import HTTPException, status
+from sqlalchemy.orm import Session
+
+from app.models.user import User
+from app.schemas.user import UserRegister, UserLogin
+from app.core.security import (
+    get_password_hash,
+    verify_password,
+    create_access_token
+)
+
+
+def register_user(db: Session, payload: UserRegister):
+    existing_user = db.query(User).filter(
+        User.email == payload.email
+    ).first()
+
+    if existing_user:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Email is already registered"
+        )
+
+    new_user = User(
+        name=payload.name,
+        email=payload.email,
+        password_hash=get_password_hash(payload.password),
+        role="user"
+    )
+
+    try:
+        db.add(new_user)
+        db.commit()
+        db.refresh(new_user)
+        return new_user
+    except Exception:
+        db.rollback()
+        raise
+
+
+def login_user(db: Session, payload: UserLogin):
+    user = db.query(User).filter(
+        User.email == payload.email
+    ).first()
+
+    if not user or not verify_password(
+        payload.password,
+        user.password_hash
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid email or password"
+        )
+
+    access_token = create_access_token(
+        data={"sub": str(user.id)}
+    )
+
+    return {
+        "access_token": access_token,
+        "token_type": "bearer"
+    }
+
+```
+
+## **2.&#x20;**`services/event_service.py`
+
+Handles all event-related operations.
+
+```
+
+from datetime import datetime
+from fastapi import HTTPException, status
+from sqlalchemy.orm import Session
+
+from app.models.event import Event
+from app.models.booking import Booking
+from app.schemas.event import EventCreate, EventUpdate
+
+
+def create_event(db: Session, payload: EventCreate):
+    existing_event = db.query(Event).filter(
+        Event.event_code == payload.event_code
+    ).first()
+
+    if existing_event:
+        raise HTTPException(
+            status_code=409,
+            detail="Event code already exists"
+        )
+
+    if payload.date_time <= datetime.now():
+        raise HTTPException(
+            status_code=400,
+            detail="Event date must be in the future"
+        )
+
+    new_event = Event(
+        event_code=payload.event_code,
+        name=payload.name,
+        venue=payload.venue,
+        category=payload.category,
+        date_time=payload.date_time,
+        ticket_price=float(payload.ticket_price),
+        available_seats=payload.available_seats
+    )
+
+    db.add(new_event)
+    db.commit()
+    db.refresh(new_event)
+
+    return new_event
+
+
+def get_events(db: Session):
+    return db.query(Event).filter(
+        Event.date_time > datetime.now()
+    ).order_by(Event.date_time.asc()).all()
+
+
+def search_events(
+    db: Session,
+    q: str | None = None,
+    category: str | None = None
+):
+    query = db.query(Event).filter(
+        Event.date_time > datetime.now()
+    )
+
+    if q:
+        search_term = f"%{q.strip()}%"
+        query = query.filter(
+            (Event.name.ilike(search_term)) |
+            (Event.venue.ilike(search_term)) |
+            (Event.event_code.ilike(search_term))
+        )
+
+    if category:
+        query = query.filter(
+            Event.category.ilike(f"%{category.strip()}%")
+        )
+
+    return query.order_by(Event.date_time.asc()).all()
+
+
+def update_event(
+    db: Session,
+    event_id: int,
+    payload: EventUpdate
+):
+    event = db.query(Event).filter(
+        Event.id == event_id
+    ).first()
+
+    if not event:
+        raise HTTPException(
+            status_code=404,
+            detail="Event not found"
+        )
+
+    update_data = payload.model_dump(exclude_unset=True)
+
+    if "date_time" in update_data:
+        if update_data["date_time"] is None:
+            raise HTTPException(
+                status_code=400,
+                detail="Event date cannot be empty"
+            )
+
+        if update_data["date_time"] <= datetime.now():
+            raise HTTPException(
+                status_code=400,
+                detail="Event date must be in the future"
+            )
+
+    if "ticket_price" in update_data:
+        if update_data["ticket_price"] is None:
+            raise HTTPException(
+                status_code=400,
+                detail="Ticket price cannot be empty"
+            )
+        update_data["ticket_price"] = float(
+            update_data["ticket_price"]
+        )
+
+    for key, value in update_data.items():
+        setattr(event, key, value)
+
+    db.commit()
+    db.refresh(event)
+
+    return event
+
+
+def delete_event(db: Session, event_id: int):
+    event = db.query(Event).filter(
+        Event.id == event_id
+    ).first()
+
+    if not event:
+        raise HTTPException(
+            status_code=404,
+            detail="Event not found"
+        )
+
+    existing_bookings = db.query(Booking).filter(
+        Booking.event_id == event_id
+    ).first()
+
+    if existing_bookings:
+        raise HTTPException(
+            status_code=409,
+            detail="Cannot delete an event with booking records"
+        )
+
+    db.delete(event)
+    db.commit()
+
+
+def add_event_seats(
+    db: Session,
+    event_id: int,
+    quantity: int
+):
+    event = db.query(Event).filter(
+        Event.id == event_id
+    ).first()
+
+    if not event:
+        raise HTTPException(
+            status_code=404,
+            detail="Event not found"
+        )
+
+    if event.date_time <= datetime.now():
+        raise HTTPException(
+            status_code=400,
+            detail="Cannot add seats to a past or started event"
+        )
+
+    event.available_seats += quantity
+
+    db.commit()
+    db.refresh(event)
+
+    return event
+
+```
+
+## **3.&#x20;**`services/booking_service.py`
+
+This is an important module because it handles ticket availability, total price, booking ownership and cancellation.
+
+```
+
+from datetime import datetime
+from decimal import Decimal, ROUND_HALF_UP
+
+from fastapi import HTTPException
+from sqlalchemy.orm import Session
+from sqlalchemy import update
+
+from app.models.event import Event
+from app.models.booking import Booking
+from app.schemas.booking import BookingCreate
+
+
+def create_booking(
+    db: Session,
+    event_id: int,
+    user_id: int,
+    payload: BookingCreate
+):
+    quantity = payload.ticket_quantity
+
+    event = db.query(Event).filter(
+        Event.id == event_id
+    ).first()
+
+    if not event:
+        raise HTTPException(
+            status_code=404,
+            detail="Event not found"
+        )
+
+    if event.date_time <= datetime.now():
+        raise HTTPException(
+            status_code=400,
+            detail="Cannot book a past or started event"
+        )
+
+    # Atomically reserve seats only if enough are available.
+    result = db.execute(
+        update(Event)
+        .where(
+            Event.id == event_id,
+            Event.date_time > datetime.now(),
+            Event.available_seats >= quantity
+        )
+        .values(
+            available_seats=Event.available_seats - quantity
+        )
+    )
+
+    if result.rowcount == 0:
+        db.rollback()
+        raise HTTPException(
+            status_code=400,
+            detail="Not enough seats available"
+        )
+
+    total = (
+        Decimal(str(event.ticket_price)) * quantity
+    ).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+    new_booking = Booking(
+        user_id=user_id,
+        event_id=event_id,
+        ticket_quantity=quantity,
+        total_price=float(total),
+        status="confirmed"
+    )
+
+    try:
+        db.add(new_booking)
+        db.commit()
+        db.refresh(new_booking)
+        return new_booking
+    except Exception:
+        db.rollback()
+        raise
+
+
+def get_user_bookings(db: Session, user_id: int):
+    return db.query(Booking).filter(
+        Booking.user_id == user_id
+    ).order_by(Booking.booked_at.desc()).all()
+
+
+def cancel_booking(
+    db: Session,
+    booking_id: int,
+    user_id: int
+):
+    booking = db.query(Booking).filter(
+        Booking.id == booking_id
+    ).first()
+
+    if not booking:
+        raise HTTPException(
+            status_code=404,
+            detail="Booking not found"
+        )
+
+    if booking.user_id != user_id:
+        raise HTTPException(
+            status_code=403,
+            detail="You cannot cancel another user's booking"
+        )
+
+    if booking.status == "cancelled":
+        raise HTTPException(
+            status_code=400,
+            detail="Booking is already cancelled"
+        )
+
+    event = db.query(Event).filter(
+        Event.id == booking.event_id
+    ).first()
+
+    if not event:
+        raise HTTPException(
+            status_code=404,
+            detail="Associated event not found"
+        )
+
+    if event.date_time <= datetime.now():
+        raise HTTPException(
+            status_code=400,
+            detail="Cannot cancel booking after event starts"
+        )
+
+    try:
+        booking.status = "cancelled"
+        event.available_seats += booking.ticket_quantity
+
+        db.commit()
+        db.refresh(booking)
+
+        return booking
+
+    except Exception:
+        db.rollback()
+        raise
+
+```
+
+## **4.&#x20;**`services/__init__.py`
+
+Keep this file empty.
+
+## **Final folder structure**
+
+```
+services/
+│
+├── __init__.py
+├── auth_service.py
+├── event_service.py
+└── booking_service.py
+```
+
+## **Business logic covered**
+
+| Requirement                       | Implementation         |
+| --------------------------------- | ---------------------- |
+| Duplicate email prevention        | Auth service           |
+| Password hashing                  | Auth service           |
+| Login and JWT generation          | Auth service           |
+| Unique event code                 | Event service          |
+| Upcoming events                   | Event service          |
+| Event search                      | Event service          |
+| Admin event operations            | Event service + routes |
+| Seat availability                 | Booking service        |
+| Total booking price               | Booking service        |
+| Booking ownership                 | Booking service        |
+| Cancellation and seat restoration | Booking service        |
+
+3 service files provided
+
+## **Important before running**
+
+There are still a few integration tasks:
+
+- `core/security.py` must implement the three security functions used above.
+- `dependencies/auth.py` must implement `get_current_user` and `require_admin`.
+- Your current model uses `Float` for prices. For accurate monetary storage, change `ticket_price` and `total_price` to SQLAlchemy `Numeric(10, 2)` before final database testing.
+- Add tests for seat availability, simultaneous bookings and cancellation so the business rules are properly verified.
+
+**Next, we'll implement&#x20;**`core/security.py` for password hashing, JWT creation and token verification.Now we'll create the **Testing Module** using **Pytest + FastAPI TestClient**.
+
+Testing is especially important for this assessment because it asks for a Test-Driven Development (TDD) approach: Red → Green → Refactor.
+
+We'll create:
+
+1. `tests/conftest.py` – Shared test database and fixtures.
+2. `tests/test_auth.py` – Registration and login tests.
+3. `tests/test_events.py` – Event API tests.
+4. `tests/test_bookings.py` – Booking and cancellation tests.
+5. `tests/__init__.py` – Keep empty.
+
+**Important:** These tests are designed for the routes and services we've written. They won't all run until `core/security.py` and `dependencies/auth.py` are implemented. Also, our test database will be a separate temporary SQLite database, so your development database won't be affected.
+
+## **1. Install testing packages**
+
+Run inside your activated `backend` virtual environment:
+
+```
+pip install pytest httpx
+```
+
+## **2.&#x20;**`tests/conftest.py`
+
+This file creates a separate temporary database for every test session.
+
+```
+
+import pytest
+
+from types import SimpleNamespace
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+from sqlalchemy.pool import StaticPool
+
+from app.main import app
+from app.database.base import Base
+from app.database.connection import get_db
+
+from app.dependencies.auth import (
+    get_current_user,
+    require_admin
+)
+
+# Import models so their tables are registered.
+from app.models.user import User
+from app.models.event import Event
+from app.models.booking import Booking
+
+
+@pytest.fixture
+def db_session():
+    engine = create_engine(
+        "sqlite://",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool
+    )
+
+    TestingSessionLocal = sessionmaker(
+        autocommit=False,
+        autoflush=False,
+        bind=engine
+    )
+
+    Base.metadata.create_all(bind=engine)
+
+    db = TestingSessionLocal()
+
+    try:
+        yield db
+    finally:
+        db.close()
+        Base.metadata.drop_all(bind=engine)
+        engine.dispose()
+
+
+@pytest.fixture
+def client(db_session):
+    def override_get_db():
+        yield db_session
+
+    test_user = SimpleNamespace(
+        id=1,
+        name="Test User",
+        email="user@example.com",
+        role="user"
+    )
+
+    admin_user = SimpleNamespace(
+        id=2,
+        name="Test Admin",
+        email="admin@example.com",
+        role="admin"
+    )
+
+    app.dependency_overrides[get_db] = override_get_db
+    app.dependency_overrides[get_current_user] = lambda: test_user
+    app.dependency_overrides[require_admin] = lambda: admin_user
+
+    with TestClient(app) as test_client:
+        yield test_client
+
+    app.dependency_overrides.clear()
+
+```
+
+## **3.&#x20;**`tests/test_auth.py`
+
+Tests registration and login.
+
+```
+
+def test_user_registration(client):
+    response = client.post(
+        "/api/auth/register",
+        json={
+            "name": "Test User",
+            "email": "test@example.com",
+            "password": "TestPassword123"
+        }
+    )
+
+    assert response.status_code == 201
+    assert response.json()["email"] == "test@example.com"
+    assert response.json()["role"] == "user"
+
+
+def test_duplicate_email_registration(client):
+    user_data = {
+        "name": "Test User",
+        "email": "test@example.com",
+        "password": "TestPassword123"
+    }
+
+    client.post("/api/auth/register", json=user_data)
+
+    response = client.post(
+        "/api/auth/register",
+        json=user_data
+    )
+
+    assert response.status_code == 409
+
+
+def test_user_login(client):
+    client.post(
+        "/api/auth/register",
+        json={
+            "name": "Test User",
+            "email": "login@example.com",
+            "password": "TestPassword123"
+        }
+    )
+
+    response = client.post(
+        "/api/auth/login",
+        json={
+            "email": "login@example.com",
+            "password": "TestPassword123"
+        }
+    )
+
+    assert response.status_code == 200
+    assert "access_token" in response.json()
+    assert response.json()["token_type"] == "bearer"
+
+
+def test_login_with_wrong_password(client):
+    client.post(
+        "/api/auth/register",
+        json={
+            "name": "Test User",
+            "email": "wrong@example.com",
+            "password": "TestPassword123"
+        }
+    )
+
+    response = client.post(
+        "/api/auth/login",
+        json={
+            "email": "wrong@example.com",
+            "password": "WrongPassword123"
+        }
+    )
+
+    assert response.status_code == 401
+
+```
+
+## **4.&#x20;**`tests/test_events.py`
+
+Tests event management and searching.
+
+```
+
+from datetime import datetime, timedelta
+
+
+def get_event_data():
+    return {
+        "event_code": "EVT101",
+        "name": "Music Festival",
+        "venue": "Indore",
+        "category": "Music",
+        "date_time": (
+            datetime.now() + timedelta(days=10)
+        ).isoformat(),
+        "ticket_price": 500,
+        "available_seats": 100
+    }
+
+
+def test_create_event(client):
+    response = client.post(
+        "/api/events/",
+        json=get_event_data()
+    )
+
+    assert response.status_code == 201
+    assert response.json()["name"] == "Music Festival"
+
+
+def test_duplicate_event_code(client):
+    event_data = get_event_data()
+
+    client.post("/api/events/", json=event_data)
+
+    response = client.post(
+        "/api/events/",
+        json=event_data
+    )
+
+    assert response.status_code == 409
+
+
+def test_get_events(client):
+    client.post(
+        "/api/events/",
+        json=get_event_data()
+    )
+
+    response = client.get("/api/events/")
+
+    assert response.status_code == 200
+    assert len(response.json()) == 1
+
+
+def test_search_events(client):
+    client.post(
+        "/api/events/",
+        json=get_event_data()
+    )
+
+    response = client.get(
+        "/api/events/search?q=Music"
+    )
+
+    assert response.status_code == 200
+    assert len(response.json()) == 1
+
+
+def test_update_event(client):
+    created = client.post(
+        "/api/events/",
+        json=get_event_data()
+    )
+
+    event_id = created.json()["id"]
+
+    response = client.put(
+        f"/api/events/{event_id}",
+        json={"name": "Updated Music Festival"}
+    )
+
+    assert response.status_code == 200
+    assert response.json()["name"] == "Updated Music Festival"
+
+
+def test_delete_event(client):
+    created = client.post(
+        "/api/events/",
+        json=get_event_data()
+    )
+
+    event_id = created.json()["id"]
+
+    response = client.delete(
+        f"/api/events/{event_id}"
+    )
+
+    assert response.status_code == 204
+
+```
+
+## **5.&#x20;**`tests/test_bookings.py`
+
+Tests ticket booking, seat availability and cancellation.
+
+```
+
+from datetime import datetime, timedelta
+
+
+def create_test_event(client, seats=10):
+    response = client.post(
+        "/api/events/",
+        json={
+            "event_code": "BOOK101",
+            "name": "Tech Conference",
+            "venue": "Indore",
+            "category": "Technology",
+            "date_time": (
+                datetime.now() + timedelta(days=15)
+            ).isoformat(),
+            "ticket_price": 500,
+            "available_seats": seats
+        }
+    )
+
+    return response.json()["id"]
+
+
+def test_book_tickets(client):
+    event_id = create_test_event(client)
+
+    response = client.post(
+        f"/api/events/{event_id}/book",
+        json={"ticket_quantity": 2}
+    )
+
+    assert response.status_code == 201
+    assert response.json()["ticket_quantity"] == 2
+    assert response.json()["total_price"] == 1000
+
+
+def test_booking_more_than_available_seats(client):
+    event_id = create_test_event(client, seats=2)
+
+    response = client.post(
+        f"/api/events/{event_id}/book",
+        json={"ticket_quantity": 5}
+    )
+
+    assert response.status_code == 400
+
+
+def test_get_my_bookings(client):
+    event_id = create_test_event(client)
+
+    client.post(
+        f"/api/events/{event_id}/book",
+        json={"ticket_quantity": 2}
+    )
+
+    response = client.get("/api/bookings/me")
+
+    assert response.status_code == 200
+    assert len(response.json()) == 1
+
+
+def test_cancel_booking(client):
+    event_id = create_test_event(client)
+
+    booking = client.post(
+        f"/api/events/{event_id}/book",
+        json={"ticket_quantity": 2}
+    )
+
+    booking_id = booking.json()["id"]
+
+    response = client.post(
+        f"/api/bookings/{booking_id}/cancel"
+    )
+
+    assert response.status_code == 200
+    assert response.json()["status"] == "cancelled"
+
+
+def test_cancel_booking_twice(client):
+    event_id = create_test_event(client)
+
+    booking = client.post(
+        f"/api/events/{event_id}/book",
+        json={"ticket_quantity": 1}
+    )
+
+    booking_id = booking.json()["id"]
+
+    client.post(f"/api/bookings/{booking_id}/cancel")
+
+    response = client.post(
+        f"/api/bookings/{booking_id}/cancel"
+    )
+
+    assert response.status_code == 400
+
+```
+
+## **6.&#x20;**`tests/__init__.py`
+
+Keep this file empty.
+
+## **7. Final folder structure**
+
+```
+backend/
+│
+├── tests/
+│   ├── __init__.py
+│   ├── conftest.py
+│   ├── test_auth.py
+│   ├── test_events.py
+│   └── test_bookings.py
+```
+
+## **8. Run the tests**
+
+From the `backend` directory:
+
+```
+python -m pytest tests/ -v
+```
+
+The tests above are an initial test suite. They should be expanded to cover authorization failures, booking ownership, past events, seat restoration, and concurrent booking attempts.
+
+## **What remains before these tests can run?**
+
+- `core/security.py`
+- `dependencies/auth.py`
+- Fix the price fields to use `Numeric(10, 2)` consistently.
+- Verify that the services and routes work together.
+
+**My recommendation:** Don't move to frontend yet. First, finish the security and dependency modules, run these tests, fix failures and verify the backend.
+
+This is important for your TDD assessment: keep the test results and meaningful Git commits as you develop.Bilkul! Ab hum backend ke do remaining important modules complete karenge:
+
+1. `core/security.py` – Password hashing, password verification aur JWT token generation/verification.
+2. `dependencies/auth.py` – Logged-in user verify karna aur Admin-only access control.
+
+Hum `pwdlib` with Argon2 password hashing aur `PyJWT` use karenge.
+
+## **1. Install required packages**
+
+Backend terminal mein `(venv)` activated hone par run karo:
+
+```
+pip install "pwdlib[argon2]" PyJWT
+```
+
+## **2.&#x20;**`core/config.py`
+
+First, create the configuration file to manage JWT settings.
+
+```
+
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+SECRET_KEY = os.getenv("SECRET_KEY")
+
+if not SECRET_KEY:
+    raise RuntimeError(
+        "SECRET_KEY is missing. Add it to your backend .env file."
+    )
+
+ALGORITHM = "HS256"
+ACCESS_TOKEN_EXPIRE_MINUTES = 30
+
+```
+
+Install dotenv:
+
+```
+pip install python-dotenv
+```
+
+In your `backend/.env` file, add:
+
+```
+SECRET_KEY=your_generated_secret_key_here
+```
+
+Generate a secure secret key using:
+
+```
+python -c "import secrets; print(secrets.token_urlsafe(32))"
+```
+
+Copy the generated value after `SECRET_KEY=`.
+
+## **3.&#x20;**`core/security.py`
+
+This file handles password hashing and JWT tokens.
+
+```
+
+from datetime import datetime, timedelta, timezone
+
+import jwt
+from pwdlib import PasswordHash
+
+from app.core.config import (
+    SECRET_KEY,
+    ALGORITHM,
+    ACCESS_TOKEN_EXPIRE_MINUTES
+)
+
+password_hash = PasswordHash.recommended()
+
+
+def get_password_hash(password: str) -> str:
+    return password_hash.hash(password)
+
+
+def verify_password(
+    plain_password: str,
+    hashed_password: str
+) -> bool:
+    try:
+        return password_hash.verify(
+            plain_password,
+            hashed_password
+        )
+    except Exception:
+        return False
+
+
+def create_access_token(
+    data: dict,
+    expires_delta: timedelta | None = None
+) -> str:
+
+    to_encode = data.copy()
+
+    if expires_delta is None:
+        expires_delta = timedelta(
+            minutes=ACCESS_TOKEN_EXPIRE_MINUTES
+        )
+
+    expire = datetime.now(timezone.utc) + expires_delta
+
+    to_encode.update({"exp": expire})
+
+    encoded_jwt = jwt.encode(
+        to_encode,
+        SECRET_KEY,
+        algorithm=ALGORITHM
+    )
+
+    return encoded_jwt
+
+
+def decode_access_token(token: str) -> dict | None:
+    try:
+        payload = jwt.decode(
+            token,
+            SECRET_KEY,
+            algorithms=[ALGORITHM]
+        )
+        return payload
+
+    except jwt.InvalidTokenError:
+        return None
+
+```
+
+## **4.&#x20;**`dependencies/auth.py`
+
+This file checks whether the user is authenticated and whether they have Admin permissions.
+
+```
+
+from fastapi import Depends, HTTPException, status
+from fastapi.security import OAuth2PasswordBearer
+from sqlalchemy.orm import Session
+
+from app.database.connection import get_db
+from app.models.user import User
+from app.core.security import decode_access_token
+
+
+oauth2_scheme = OAuth2PasswordBearer(
+    tokenUrl="/api/auth/login"
+)
+
+
+def get_current_user(
+    token: str = Depends(oauth2_scheme),
+    db: Session = Depends(get_db)
+):
+    credentials_exception = HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="Invalid or expired authentication token",
+        headers={"WWW-Authenticate": "Bearer"}
+    )
+
+    payload = decode_access_token(token)
+
+    if payload is None:
+        raise credentials_exception
+
+    user_id = payload.get("sub")
+
+    if user_id is None:
+        raise credentials_exception
+
+    try:
+        user_id = int(user_id)
+    except (TypeError, ValueError):
+        raise credentials_exception
+
+    user = db.query(User).filter(
+        User.id == user_id
+    ).first()
+
+    if user is None:
+        raise credentials_exception
+
+    return user
+
+
+def require_admin(
+    current_user: User = Depends(get_current_user)
+):
+    if current_user.role != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Admin access required"
+        )
+
+    return current_user
+
+```
+
+## **5.&#x20;**`__init__.py`**&#x20;files**
+
+Keep these files empty:
+
+```
+backend/app/core/__init__.py
+backend/app/dependencies/__init__.py
+```
+
+## **6. Final folder structure**
+
+```
+
+backend/
+└── app/
+    ├── core/
+    │   ├── __init__.py
+    │   ├── config.py
+    │   └── security.py
+    │
+    └── dependencies/
+        ├── __init__.py
+        └── auth.py
+
+```
+
+## **7. How authentication works**
+
+**User Login**
+
+Email + Password
+
+**Password Verification**
+
+Compare password with stored Argon2 hash
+
+**JWT Token Generated**
+
+**Token Verification**
+
+**User**
+
+Normal access
+
+**Admin**
+
+Admin-only access
+
+## **8. Important integration note**
+
+Your current login endpoint accepts JSON credentials, while `OAuth2PasswordBearer` uses the token URL for documentation and bearer-token extraction. The login request itself will still use the JSON format defined in `auth.py`.
+
+Also, the registration endpoint always creates a normal `user`. Admin accounts should be created through a controlled administrative setup, never by allowing users to submit `"role": "admin"` during registration.
+
+Security modules provided
+
+**Next step:** Once these files and packages are ready, we'll run the backend integration tests and fix any errors before moving to the frontend.Excellent! Now we'll start **Backend Integration & Testing**. Before moving to the frontend, let's verify that all backend modules work together.
+
+### **Step 1: Check your&#x20;**`.env`
+
+Inside `backend/.env`, confirm that you have:
+
+```
+SECRET_KEY=your_generated_secret_key
+```
+
+Use the actual secret key generated earlier. Don't share it here.
+
+### **Step 2: Run database initialization**
+
+Open terminal in the `backend` folder and activate your virtual environment.
+
+```
+python -m app.database.init_db
+```
+
+Expected output:
+
+```
+Database tables created successfully!
+```
+
+### **Step 3: Run all backend tests**
+
+```
+python -m pytest tests/ -v
+```
+
+### **Step 4: Start FastAPI**
+
+```
+uvicorn app.main:app --reload
+```
+
+Open this URL in your browser:
+
+[FastAPI Swagger Documentation](http://127.0.0.1:8000/docs?utm_source=chatgpt.com)
+
+You should see your API endpoints.
+
+**Backend verification checklist**
+
+- Database initialized
+- All tests executed
+- FastAPI server started
+- Swagger documentation opened
+- API endpoints visible
+
+**First, run Step 3 and send me the terminal output or screenshot.** We'll fix any errors before proceeding. Don't worry if some tests fail initially; we'll debug them one by one.Sure! Ab hum **Frontend Module** start karenge using React.js, HTML5, CSS3 and Tailwind CSS.
+
+We'll build:
+
+1. Login & Registration pages
+2. User Dashboard
+3. Event listing, search and filters
+4. Event booking
+5. My Bookings and cancellation
+6. Admin Dashboard
+7. Add, update, delete events and manage seats
+
+We'll follow your plan: backend first, frontend second.
+
+**One thing:** Is your `frontend` folder currently empty, or have you already created its files and folders?Perfect! Then we'll start coding the frontend.
+
+Just confirm one thing: **Have you already set up React with Vite inside the&#x20;**`frontend`**&#x20;folder, or have you only created the folders and files manually?**
+
+If you want, I can:
+
+- Generate React login form component
+- Create registration page with React
+- Implement event listing page in React
