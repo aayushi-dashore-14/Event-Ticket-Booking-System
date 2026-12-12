@@ -1,0 +1,196 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Event Ticket Booking System - Test Report</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f5fa;
+    color: #252545;
+    margin: 0;
+    padding: 35px;
+}
+.container {
+    max-width: 950px;
+    margin: auto;
+    background: white;
+    padding: 45px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px #00000012;
+}
+h1 { color: #35217a; text-align: center; }
+.subtitle { text-align: center; color: #777; margin-bottom: 35px; }
+h2 {
+    color: #35217a;
+    border-bottom: 2px solid #e5e0f5;
+    padding-bottom: 8px;
+    margin-top: 35px;
+}
+h3 { color: #51418c; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0 25px;
+}
+th, td {
+    border: 1px solid #ddd;
+    padding: 11px;
+    text-align: left;
+}
+th { background: #eeeafa; color: #35217a; }
+tr:nth-child(even) { background: #faf9fd; }
+.pass { color: #16834b; font-weight: bold; }
+.pending { color: #b7791f; font-weight: bold; }
+.summary {
+    background: #f1effb;
+    padding: 20px;
+    border-radius: 8px;
+}
+footer {
+    margin-top: 40px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+    color: #777;
+    text-align: center;
+}
+@media print {
+    body { background: white; padding: 0; }
+    .container { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>EVENT TICKET BOOKING SYSTEM</h1>
+<div class="subtitle">Software Test Report</div>
+
+<h2>1. Project Information</h2>
+<table>
+<tr><th>Particular</th><th>Details</th></tr>
+<tr><td>Project Name</td><td>Event Ticket Booking System</td></tr>
+<tr><td>Project Type</td><td>Full-Stack Web Application</td></tr>
+<tr><td>Backend</td><td>Python, FastAPI</td></tr>
+<tr><td>Frontend</td><td>React, Vite</td></tr>
+<tr><td>Database</td><td>SQLite</td></tr>
+<tr><td>Testing Framework</td><td>Pytest</td></tr>
+<tr><td>Platform</td><td>Windows</td></tr>
+</table>
+
+<h2>2. Testing Objectives</h2>
+<p>The objective of testing is to verify the functionality, reliability and correctness of the Event Ticket Booking System.</p>
+<ul>
+<li>Verify user registration and login.</li>
+<li>Verify event creation, listing, searching and management.</li>
+<li>Verify ticket booking and cancellation.</li>
+<li>Verify frontend and backend communication.</li>
+<li>Check input validation and access control.</li>
+</ul>
+
+<h2>3. Backend Testing</h2>
+
+<h3>3.1 Authentication Module</h3>
+<table>
+<tr><th>Test Case</th><th>Result</th></tr>
+<tr><td>User registration</td><td class="pass">PASS</td></tr>
+<tr><td>Duplicate registration</td><td class="pass">PASS</td></tr>
+<tr><td>User login</td><td class="pass">PASS</td></tr>
+<tr><td>Login with incorrect password</td><td class="pass">PASS</td></tr>
+</table>
+
+<h3>3.2 Event Management Module</h3>
+<table>
+<tr><th>Test Case</th><th>Result</th></tr>
+<tr><td>Create event</td><td class="pass">PASS</td></tr>
+<tr><td>Prevent normal user from creating events</td><td class="pass">PASS</td></tr>
+<tr><td>Retrieve events</td><td class="pass">PASS</td></tr>
+<tr><td>Search events</td><td class="pass">PASS</td></tr>
+<tr><td>Update event</td><td class="pass">PASS</td></tr>
+<tr><td>Add event seats</td><td class="pass">PASS</td></tr>
+<tr><td>Delete event</td><td class="pass">PASS</td></tr>
+</table>
+
+<h3>3.3 Booking Management Module</h3>
+<table>
+<tr><th>Test Case</th><th>Result</th></tr>
+<tr><td>Book tickets</td><td class="pass">PASS</td></tr>
+<tr><td>Prevent booking beyond available seats</td><td class="pass">PASS</td></tr>
+<tr><td>Retrieve user's bookings</td><td class="pass">PASS</td></tr>
+<tr><td>Cancel booking</td><td class="pass">PASS</td></tr>
+<tr><td>Prevent cancellation of another user's booking</td><td class="pass">PASS</td></tr>
+<tr><td>Prevent duplicate cancellation</td><td class="pass">PASS</td></tr>
+</table>
+
+<h3>3.4 Backend Test Summary</h3>
+<div class="summary">
+<table>
+<tr><th>Metric</th><th>Result</th></tr>
+<tr><td>Total Tests</td><td>17</td></tr>
+<tr><td>Passed</td><td class="pass">17</td></tr>
+<tr><td>Failed</td><td>0</td></tr>
+<tr><td>Warnings</td><td>1</td></tr>
+</table>
+<strong>Execution command:</strong> python -m pytest -v
+<p>Environment: Python 3.14.11, Pytest 9.2.0, FastAPI, Windows.</p>
+<p>One Starlette deprecation warning related to httpx and starlette.testclient was reported. It did not affect the test results.</p>
+</div>
+
+<h2>4. Frontend Testing</h2>
+<p>The frontend was manually checked in the browser.</p>
+<table>
+<tr><th>Test Scenario</th><th>Status</th></tr>
+<tr><td>Registration and login pages</td><td>Manually checked</td></tr>
+<tr><td>Event listing</td><td>Manually checked</td></tr>
+<tr><td>Event search</td><td>Manually checked</td></tr>
+<tr><td>Category filtering</td><td>Manually checked</td></tr>
+<tr><td>Date filtering</td><td>Manually checked</td></tr>
+<tr><td>Price filtering</td><td>Manually checked</td></tr>
+<tr><td>Clear filters</td><td>Manually checked</td></tr>
+<tr><td>My Bookings and cancellation interface</td><td class="pending">Pending verification</td></tr>
+</table>
+
+<h2>5. Admin Module Testing</h2>
+<table>
+<tr><th>Test Scenario</th><th>Status</th></tr>
+<tr><td>Admin dashboard</td><td>Manually checked</td></tr>
+<tr><td>Create event</td><td>Manually checked</td></tr>
+<tr><td>Display newly created event</td><td>Manually checked</td></tr>
+<tr><td>Update and delete event</td><td class="pending">Pending verification</td></tr>
+<tr><td>Add event seats</td><td class="pending">Pending verification</td></tr>
+</table>
+
+<h2>6. API Testing</h2>
+<p>Backend API documentation was accessed through Swagger UI.</p>
+<p><strong>Documentation:</strong> http://127.0.0.1:8000/docs</p>
+<p>Authentication, event management, booking endpoints and event search parameters were checked.</p>
+
+<h2>7. Integration Testing</h2>
+<table>
+<tr><th>Scenario</th><th>Status</th></tr>
+<tr><td>React frontend startup</td><td>Verified</td></tr>
+<tr><td>FastAPI backend startup</td><td>Verified</td></tr>
+<tr><td>Frontend-backend connectivity</td><td>Basic connectivity checked</td></tr>
+<tr><td>Event listing through frontend</td><td>Checked</td></tr>
+</table>
+
+<h2>8. Overall Test Summary</h2>
+<table>
+<tr><th>Testing Area</th><th>Result</th></tr>
+<tr><td>Backend automated testing</td><td>17 passed, 0 failed</td></tr>
+<tr><td>Frontend manual testing</td><td>Partially checked</td></tr>
+<tr><td>Admin functionality</td><td>Partially checked</td></tr>
+<tr><td>API testing</td><td>Partially checked</td></tr>
+<tr><td>Integration testing</td><td>Basic checks completed</td></tr>
+</table>
+
+<h2>9. Conclusion</h2>
+<p>The backend automated test suite completed successfully with 17 passed tests and zero failures. The frontend event listing, search, date filtering, price filtering and clear filter functionality were manually checked.</p>
+<p>Further verification of the pending frontend, admin and integration scenarios is recommended before final submission.</p>
+
+<footer>
+Event Ticket Booking System | Software Test Report
+</footer>
+</div>
+</body>
+</html>
