@@ -69,7 +69,8 @@ Event-Ticket-Booking/
 │   │   ├── tests/
 │   │   ├── database.py
 │   │   └── main.py
-│   └── requirements.txt
+│   ├── requirements.txt
+│   └── test-report.txt
 │
 ├── FRONTEND/
 │   ├── src/
@@ -202,6 +203,8 @@ venv\Scripts\python.exe -m pytest app/tests -v
 
 Tests cover authentication, event management, ticket booking, and booking cancellation.
 
+The detailed test execution output is available in `BACKEND/test-report.txt`.
+
 ## Screenshots
 
 ### 1. Events Dashboard
@@ -228,13 +231,9 @@ Tests cover authentication, event management, ticket booking, and booking cancel
 
 ![Admin Event Management](screenshots/admin-manage-events-clean.png)
 
-### 7. Event Discovery Landing Page
-
-<!-- Add the final landing page image here using its exact filename. -->
-
 ## My AI Usage
 
-AI tools were used as development assistants during this project.
+ChatGPT was used as an AI development assistant throughout this project.
 
 **How AI was used:**
 - Understanding project requirements and planning the application structure.
