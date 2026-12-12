@@ -99,8 +99,8 @@ Event-Ticket-Booking/
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd Event-Ticket-Booking
+git clone https://github.com/aayushi-dashore-14/Event-Ticket-Booking-System.git
+cd Event-Ticket-Booking-System
 ```
 
 ### 2. Backend Setup
@@ -204,7 +204,33 @@ Tests cover authentication, event management, ticket booking, and booking cancel
 
 ## Screenshots
 
-Application screenshots are available in the `screenshots/` directory.
+### 1. Events Dashboard
+
+![Events Dashboard](screenshots/events-list-clean.png)
+
+### 2. Login Page
+
+![Login Page](screenshots/login-page-clean.png)
+
+### 3. Registration Page
+
+![Registration Page](screenshots/register-page-clean.png)
+
+### 4. My Bookings
+
+![My Bookings](screenshots/my-bookings-clean.png)
+
+### 5. Admin Dashboard
+
+![Admin Dashboard](screenshots/admin-dashboard-clean.png)
+
+### 6. Admin Event Management
+
+![Admin Event Management](screenshots/admin-manage-events-clean.png)
+
+### 7. Event Discovery Landing Page
+
+<!-- Add the final landing page image here using its exact filename. -->
 
 ## My AI Usage
 
